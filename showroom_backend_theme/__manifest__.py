@@ -1,6 +1,6 @@
 {
     "name": "泰缘极主题",
-    "version": '19.0.1.6.1',
+    "version": '19.0.1.7.0',
     "category": "Themes/Backend",
     "summary": "泰缘极后台主题",
     "author": "leehudev",
@@ -38,6 +38,7 @@
             "showroom_backend_theme/static/src/webclient/sidebar_entries.js",
             "showroom_backend_theme/static/src/webclient/sidebar_bookmark_menu.js",
             "showroom_backend_theme/static/src/webclient/sidebar_bookmark_menu.xml",
+            "showroom_backend_theme/static/src/webclient/sidebar_ordering.js",
             "showroom_backend_theme/static/src/webclient/showroom_sidebar.js",
             "showroom_backend_theme/static/src/webclient/showroom_sidebar.xml",
             "showroom_backend_theme/static/src/webclient/showroom_navbar.js",

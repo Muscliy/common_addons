@@ -103,3 +103,36 @@
         .o_showroom_entry_row { flex-direction: column; }
     }
 }
+
+.o_showroom_sidebar {
+    .o_showroom_order_toolbar {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        padding: 4px 8px;
+
+        button { min-height: 36px; }
+    }
+
+    .o_showroom_order_begin,
+    .o_showroom_app_drag {
+        color: $showroom-muted;
+
+        &:focus-visible {
+            outline: 2px solid $showroom-navigation-accent;
+            outline-offset: -2px;
+        }
+    }
+
+    .o_showroom_app_drag {
+        flex: 0 0 28px;
+        min-height: 36px;
+        padding: 4px;
+        cursor: grab;
+        touch-action: none;
+
+        + .o_showroom_app_item { padding-inline-start: 4px; }
+    }
+
+    &.is-collapsed .o_showroom_order_begin span { display: none; }
+}

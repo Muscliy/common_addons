@@ -52,6 +52,13 @@ None.
 - 仅存页面标题和相对路由，使用浏览器 localStorage 的 `tyj.sidebar.entries:<database>:<uid>` 键隔离数据库和用户；刷新保留，不跨浏览器／设备同步。不保存完整 action、用户上下文或业务数据。读取时过滤非后台地址，存储异常通过通知显示，不阻断应用导航。
 - 新的前端资源需要模块升级后刷新资源；指向远端数据库时不能未经授权升级。
 
+### Global Sidebar Application Order
+
+- `ir.ui.menu.save_sidebar_app_order(menu_ids, expected_ids)` is restricted to `base.group_system`. It validates a complete permutation of the caller's visible actionable sidebar roots; settings, Apps, child menus, duplicates and invisible roots cannot be injected. A transaction advisory lock serializes saves, and the expected order prevents a stale administrator page from overwriting a newer order.
+- The generic `showroom_backend_theme.sidebar_app_order` system parameter stores root menu IDs. `load_web_menus` applies it only after native permission filtering, without modifying cached root lists, menu access, source menu sequences or child order. Invisible applications retain their positions in the stored order; newly installed applications follow the saved applications in native sequence order. The order survives source module upgrades. No new fields, tables or dependencies.
+- Administrators enter sidebar **排序**, drag native sortable handles or use Up/Down keys on a focused handle, then save or cancel. Successful save reloads the current menu service; other sessions receive the global order when menus are refreshed or the page is reloaded. Ordinary users do not see sorting controls, and the RPC independently enforces the administrator check.
+- Before any custom order is saved, native menu `sequence` determines business defaults; application-specific defaults belong to their business modules, not this reusable theme.
+
 ### Light / Dark Theme
 
 - 右上角原生 `systray` 的太阳／月亮入口提供 Light 和 Dark，当前选项显示勾选状态，支持键盘操作。

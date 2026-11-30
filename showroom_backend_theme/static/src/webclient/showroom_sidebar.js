@@ -7,6 +7,8 @@ import { DropdownItem } from "@web/core/dropdown/dropdown_item";
 
 import { Component, onPatched, onWillUnmount, useExternalListener, useRef, useState } from "@odoo/owl";
 
+import { useSidebarOrdering } from "./sidebar_ordering";
+
 const SETTINGS_MENU_XMLID = "base.menu_administration";
 const APPS_MENU_XMLID = "base.menu_management";
 const SIDEBAR_COLLAPSED_KEY = "tyj.sidebar.collapsed";
@@ -64,6 +66,7 @@ export class ShowroomSidebar extends Component {
             menuReady: false,
             collapsedSectionIds: [],
         });
+        this.sidebarOrdering = useSidebarOrdering(this);
         const renderAfterMenuChange = () => {
             this.closeAppMenu();
             this.render();
@@ -88,6 +91,10 @@ export class ShowroomSidebar extends Component {
     }
 
     get apps() {
+        return this.sidebarOrdering.apps;
+    }
+
+    get visibleApps() {
         return this.menuService
             .getApps()
             .filter(

@@ -47,12 +47,25 @@
                     />
                 </button>
             </div>
+            <div t-if="state.activeTab === 'apps' &amp;&amp; sidebarOrdering.state.canOrder" class="o_showroom_order_toolbar">
+                <t t-if="sidebarOrdering.state.editing">
+                    <button type="button" class="btn btn-primary btn-sm o_showroom_order_save"
+                        t-att-disabled="sidebarOrdering.state.saving" t-on-click="() => this.sidebarOrdering.save()">保存</button>
+                    <button type="button" class="btn btn-secondary btn-sm o_showroom_order_cancel"
+                        t-att-disabled="sidebarOrdering.state.saving" t-on-click="() => this.sidebarOrdering.cancel()">取消</button>
+                </t>
+                <button t-else="" type="button" class="btn btn-link o_showroom_order_begin"
+                    title="调整全局应用顺序" aria-label="调整全局应用顺序" t-on-click="() => this.sidebarOrdering.begin()">
+                    <i class="fa fa-sort" aria-hidden="true"/><span>排序</span>
+                </button>
+            </div>
             <nav t-if="state.activeTab === 'apps'" id="showroom-panel-apps" role="tabpanel"
                 aria-labelledby="showroom-tab-apps" class="o_showroom_app_navigation" t-on-scroll="closeAppMenu">
                 <div
                     t-foreach="apps"
                     t-as="app"
                     t-key="app.id"
+                    t-att-data-menu-id="app.id"
                     t-att-data-menu-xmlid="app.xmlid"
                     t-att-class="{
                         'o_showroom_app_row': true,
@@ -60,6 +73,12 @@
                         'is-open': state.openAppId === app.id,
                     }"
                 >
+                    <button t-if="sidebarOrdering.state.editing" type="button" class="btn o_showroom_app_drag"
+                        t-att-disabled="sidebarOrdering.state.saving"
+                        t-att-aria-label="app.name + '，拖动或按上下方向键调整顺序'"
+                        title="拖动排序，或使用上下方向键" t-on-keydown="(event) => this.sidebarOrdering.onKeydown(app, event)">
+                        <i class="fa fa-bars" aria-hidden="true"/>
+                    </button>
                     <a
                         class="o_showroom_app_item"
                         t-att-href="getAppHref(app)"

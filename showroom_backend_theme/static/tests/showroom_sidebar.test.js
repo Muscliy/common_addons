@@ -5,7 +5,9 @@ import {
     contains,
     mockService,
     mountWithCleanup,
+    patchWithCleanup,
 } from "@web/../tests/web_test_helpers";
+import { user } from "@web/core/user";
 import { browser } from "@web/core/browser/browser";
 
 import { firstOverflowIndex, getShowroomAppIconUrl, menuTopForTrigger, ShowroomSidebar } from "@showroom_backend_theme/webclient/showroom_sidebar";
@@ -111,12 +113,13 @@ const APPS = [
     },
 ];
 
-function mockMenuService(onSelectMenu = () => {}) {
+function mockMenuService(onSelectMenu = () => {}, onReload = async () => {}) {
     mockService("menu", {
         getApps: () => APPS,
         getCurrentApp: () => APPS[1],
         getMenuAsTree: (id) => ({ ...APPS.find((app) => app.id === id), childrenTree: [] }),
         selectMenu: onSelectMenu,
+        reload: onReload,
     });
 }
 
@@ -293,4 +296,47 @@ test("shows empty bookmark and history states", async () => {
     expect(".o_showroom_entries_empty").toHaveText("暂无书签");
     await contains("#showroom-tab-history").click();
     expect(".o_showroom_entries_empty").toHaveText("暂无记录");
+});
+
+
+test("ordinary users cannot enter application sorting", async () => {
+    patchWithCleanup(user, { hasGroup: async () => false });
+    mockMenuService();
+    await mountWithCleanup(ShowroomSidebar);
+    expect(".o_showroom_order_begin").toHaveCount(0);
+    expect(".o_showroom_app_drag").toHaveCount(0);
+});
+
+test("administrators can reorder with the keyboard and cancel without saving", async () => {
+    patchWithCleanup(user, { hasGroup: async () => true });
+    mockMenuService();
+    await mountWithCleanup(ShowroomSidebar);
+    await contains(".o_showroom_order_begin").click();
+    expect(".o_showroom_app_drag").toHaveCount(6);
+    await contains('[data-menu-id="1"] .o_showroom_app_drag').press("ArrowDown");
+    expect(".o_showroom_app_name:first").toHaveText("销售");
+    await contains(".o_showroom_order_cancel").click();
+    expect(".o_showroom_app_name:first").toHaveText("制造");
+    expect(".o_showroom_app_drag").toHaveCount(0);
+});
+
+test("administrators drag visible applications and save the global order", async () => {
+    patchWithCleanup(user, { hasGroup: async () => true });
+    mockMenuService(() => {}, async () => expect.step("reload"));
+    mockService("orm", {
+        async call(model, method, args) {
+            expect(model).toBe("ir.ui.menu");
+            expect(method).toBe("save_sidebar_app_order");
+            expect(args).toEqual([[2, 5, 1, 6, 7, 8], [1, 2, 5, 6, 7, 8]]);
+            expect.step("save");
+            return true;
+        },
+    });
+    await mountWithCleanup(ShowroomSidebar);
+    await contains(".o_showroom_order_begin").click();
+    await contains('[data-menu-id="1"] .o_showroom_app_drag').dragAndDrop('[data-menu-id="5"]');
+    expect(".o_showroom_app_name:first").toHaveText("销售");
+    await contains(".o_showroom_order_save").click();
+    expect.verifySteps(["save", "reload"]);
+    expect(".o_showroom_app_drag").toHaveCount(0);
 });
