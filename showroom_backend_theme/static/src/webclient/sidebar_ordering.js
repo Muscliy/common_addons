@@ -1,6 +1,7 @@
-import { onWillStart, useState } from "@odoo/owl";
+import { onWillStart, onWillUnmount, useExternalListener, useState } from "@odoo/owl";
 import { _t } from "@web/core/l10n/translation";
 import { user } from "@web/core/user";
+import { browser } from "@web/core/browser/browser";
 import { useService } from "@web/core/utils/hooks";
 import { useSortable } from "@web/core/utils/sortable_owl";
 
@@ -9,6 +10,21 @@ export function useSidebarOrdering(sidebar) {
     const notification = useService("notification");
     const state = useState({ canOrder: false, editing: false, saving: false, ids: [] });
     let expectedIds = [];
+    let pressTimer;
+    let pressOrigin;
+    let suppressClick = false;
+    const cancelPress = () => {
+        browser.clearTimeout(pressTimer);
+        pressTimer = undefined;
+        pressOrigin = undefined;
+    };
+    useExternalListener(document, "pointerup", cancelPress);
+    useExternalListener(document, "pointercancel", cancelPress);
+    useExternalListener(window, "blur", cancelPress);
+    useExternalListener(document, "pointermove", (event) => {
+        if (pressOrigin && Math.hypot(event.clientX - pressOrigin.x, event.clientY - pressOrigin.y) > 8) cancelPress();
+    });
+    onWillUnmount(cancelPress);
     onWillStart(async () => {
         state.canOrder = await user.hasGroup("base.group_system");
     });
@@ -22,7 +38,40 @@ export function useSidebarOrdering(sidebar) {
             const ranks = new Map(state.ids.map((id, index) => [id, index]));
             return [...visible].sort((a, b) => ranks.get(a.id) - ranks.get(b.id));
         },
+        startPress(event) {
+            suppressClick = false;
+            cancelPress();
+            if (!state.canOrder || state.editing || event.button !== 0 || event.isPrimary === false) return;
+            pressOrigin = { x: event.clientX, y: event.clientY };
+            pressTimer = browser.setTimeout(() => {
+                cancelPress();
+                suppressClick = true;
+                ordering.begin();
+            }, 600);
+        },
+        cancelPress,
+        onContextMenu(event) {
+            if (!state.canOrder) return;
+            event.preventDefault();
+            cancelPress();
+            ordering.begin();
+        },
+        onRowKeydown(event) {
+            if (state.canOrder && (event.key === "ContextMenu" || (event.shiftKey && event.key === "F10"))) {
+                event.preventDefault();
+                ordering.begin();
+            }
+        },
+        onClick(event) {
+            if (suppressClick || state.editing) {
+                event.preventDefault();
+                event.stopPropagation();
+                suppressClick = false;
+            }
+        },
         begin() {
+            if (!state.canOrder || state.editing) return;
+            cancelPress();
             sidebar.closeAppMenu();
             sidebar.state.isCollapsed = false;
             expectedIds = sidebar.visibleApps.map((app) => app.id);
@@ -30,6 +79,7 @@ export function useSidebarOrdering(sidebar) {
             state.editing = true;
         },
         cancel() {
+            cancelPress();
             state.editing = false;
             state.ids = [];
         },

@@ -1,5 +1,6 @@
 import { expect, test, waitFor } from "@odoo/hoot";
-import { advanceTime } from "@odoo/hoot-mock";
+import { pointerDown, pointerUp, queryOne } from "@odoo/hoot-dom";
+import { advanceTime, animationFrame } from "@odoo/hoot-mock";
 import { defineMailModels } from "@mail/../tests/mail_test_helpers";
 import {
     contains,
@@ -303,7 +304,12 @@ test("ordinary users cannot enter application sorting", async () => {
     patchWithCleanup(user, { hasGroup: async () => false });
     mockMenuService();
     await mountWithCleanup(ShowroomSidebar);
-    expect(".o_showroom_order_begin").toHaveCount(0);
+    expect(".o_showroom_order_toolbar").toHaveCount(0);
+    queryOne('.o_showroom_app_row:first').dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true }));
+    await pointerDown('.o_showroom_app_item:first');
+    await advanceTime(700);
+    await pointerUp('.o_showroom_app_item:first');
+    expect(".o_showroom_order_toolbar").toHaveCount(0);
     expect(".o_showroom_app_drag").toHaveCount(0);
 });
 
@@ -311,7 +317,9 @@ test("administrators can reorder with the keyboard and cancel without saving", a
     patchWithCleanup(user, { hasGroup: async () => true });
     mockMenuService();
     await mountWithCleanup(ShowroomSidebar);
-    await contains(".o_showroom_order_begin").click();
+    expect(".o_showroom_order_toolbar").toHaveCount(0);
+    queryOne('.o_showroom_app_item:first').dispatchEvent(new KeyboardEvent('keydown', { key: 'F10', shiftKey: true, bubbles: true, cancelable: true }));
+    await animationFrame();
     expect(".o_showroom_app_drag").toHaveCount(6);
     await contains('[data-menu-id="1"] .o_showroom_app_drag').press("ArrowDown");
     expect(".o_showroom_app_name:first").toHaveText("销售");
@@ -333,10 +341,60 @@ test("administrators drag visible applications and save the global order", async
         },
     });
     await mountWithCleanup(ShowroomSidebar);
-    await contains(".o_showroom_order_begin").click();
+    queryOne('.o_showroom_app_row:first').dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true }));
+    await animationFrame();
     await contains('[data-menu-id="1"] .o_showroom_app_drag').dragAndDrop('[data-menu-id="5"]');
     expect(".o_showroom_app_name:first").toHaveText("销售");
     await contains(".o_showroom_order_save").click();
     expect.verifySteps(["save", "reload"]);
     expect(".o_showroom_app_drag").toHaveCount(0);
+});
+
+
+test("administrator long press opens ordering without navigating", async () => {
+    patchWithCleanup(user, { hasGroup: async () => true });
+    const selected = [];
+    mockMenuService((app) => selected.push(app));
+    await mountWithCleanup(ShowroomSidebar);
+    expect(".o_showroom_order_toolbar").toHaveCount(0);
+    await pointerDown('.o_showroom_app_item:first');
+    await advanceTime(599);
+    expect(".o_showroom_app_drag").toHaveCount(0);
+    await advanceTime(1);
+    expect(".o_showroom_app_drag").toHaveCount(6);
+    await pointerUp('.o_showroom_app_item:first');
+    expect(selected).toHaveLength(0);
+    expect(".o_showroom_order_save").toHaveCount(1);
+    await contains(".o_showroom_order_cancel").click();
+    expect(".o_showroom_order_toolbar").toHaveCount(0);
+    await contains('.o_showroom_app_item:first').click();
+    expect(selected).toHaveLength(1);
+});
+
+for (const reason of ["pointerup", "pointercancel", "pointerleave", "pointermove", "dragstart"]) {
+    test(`pending administrator long press cancels on ${reason}`, async () => {
+        patchWithCleanup(user, { hasGroup: async () => true });
+        mockMenuService();
+        await mountWithCleanup(ShowroomSidebar);
+        const row = queryOne('.o_showroom_app_row:first');
+        row.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0, clientX: 0, clientY: 0 }));
+        await advanceTime(300);
+        row.dispatchEvent(new PointerEvent(reason, { bubbles: true, clientX: 20, clientY: 0 }));
+        await advanceTime(500);
+        expect(".o_showroom_order_toolbar").toHaveCount(0);
+    });
+}
+
+test("system administrators can enter ordering with a touch hold", async () => {
+    patchWithCleanup(user, { hasGroup: async () => true });
+    mockMenuService();
+    await mountWithCleanup(ShowroomSidebar);
+    queryOne('.o_showroom_app_row:first').dispatchEvent(new PointerEvent('pointerdown', {
+        pointerType: 'touch', isPrimary: true, button: 0, bubbles: true,
+    }));
+    await advanceTime(600);
+    expect(".o_showroom_app_drag").toHaveCount(6);
+    document.dispatchEvent(new PointerEvent('pointerup', { pointerType: 'touch' }));
+    await contains(".o_showroom_order_cancel").click();
+    expect(".o_showroom_order_toolbar").toHaveCount(0);
 });

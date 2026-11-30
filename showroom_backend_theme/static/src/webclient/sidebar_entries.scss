@@ -114,7 +114,6 @@
         button { min-height: 36px; }
     }
 
-    .o_showroom_order_begin,
     .o_showroom_app_drag {
         color: $showroom-muted;
 
@@ -134,5 +133,8 @@
         + .o_showroom_app_item { padding-inline-start: 4px; }
     }
 
-    &.is-collapsed .o_showroom_order_begin span { display: none; }
+    &.can-order-apps .o_showroom_app_item {
+        user-select: none;
+        -webkit-touch-callout: none;
+    }
 }

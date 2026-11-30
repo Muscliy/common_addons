@@ -16,6 +16,7 @@
             t-att-class="{
                 'o_showroom_sidebar': true,
                 'is-collapsed': state.isCollapsed,
+                'can-order-apps': sidebarOrdering.state.canOrder,
             }"
             aria-label="业务导航"
         >
@@ -47,17 +48,11 @@
                     />
                 </button>
             </div>
-            <div t-if="state.activeTab === 'apps' &amp;&amp; sidebarOrdering.state.canOrder" class="o_showroom_order_toolbar">
-                <t t-if="sidebarOrdering.state.editing">
-                    <button type="button" class="btn btn-primary btn-sm o_showroom_order_save"
-                        t-att-disabled="sidebarOrdering.state.saving" t-on-click="() => this.sidebarOrdering.save()">保存</button>
-                    <button type="button" class="btn btn-secondary btn-sm o_showroom_order_cancel"
-                        t-att-disabled="sidebarOrdering.state.saving" t-on-click="() => this.sidebarOrdering.cancel()">取消</button>
-                </t>
-                <button t-else="" type="button" class="btn btn-link o_showroom_order_begin"
-                    title="调整全局应用顺序" aria-label="调整全局应用顺序" t-on-click="() => this.sidebarOrdering.begin()">
-                    <i class="fa fa-sort" aria-hidden="true"/><span>排序</span>
-                </button>
+            <div t-if="state.activeTab === 'apps' &amp;&amp; sidebarOrdering.state.editing" class="o_showroom_order_toolbar">
+                <button type="button" class="btn btn-primary btn-sm o_showroom_order_save"
+                    t-att-disabled="sidebarOrdering.state.saving" t-on-click="() => this.sidebarOrdering.save()">保存</button>
+                <button type="button" class="btn btn-secondary btn-sm o_showroom_order_cancel"
+                    t-att-disabled="sidebarOrdering.state.saving" t-on-click="() => this.sidebarOrdering.cancel()">取消</button>
             </div>
             <nav t-if="state.activeTab === 'apps'" id="showroom-panel-apps" role="tabpanel"
                 aria-labelledby="showroom-tab-apps" class="o_showroom_app_navigation" t-on-scroll="closeAppMenu">
@@ -65,6 +60,12 @@
                     t-foreach="apps"
                     t-as="app"
                     t-key="app.id"
+                    t-on-pointerdown="(event) => this.sidebarOrdering.startPress(event)"
+                    t-on-pointerleave="() => this.sidebarOrdering.cancelPress()"
+                    t-on-dragstart="() => this.sidebarOrdering.cancelPress()"
+                    t-on-contextmenu="(event) => this.sidebarOrdering.onContextMenu(event)"
+                    t-on-keydown="(event) => this.sidebarOrdering.onRowKeydown(event)"
+                    t-on-click.capture="(event) => this.sidebarOrdering.onClick(event)"
                     t-att-data-menu-id="app.id"
                     t-att-data-menu-xmlid="app.xmlid"
                     t-att-class="{
