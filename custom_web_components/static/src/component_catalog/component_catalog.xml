@@ -289,6 +289,7 @@
                                             <BusinessObject kind="'product'" name="'塑料外壳'" subtitle="'CP-001'" detail="'规格：标准型'"/>
                                             <BusinessObject kind="'equipment'" name="'注塑机 01'" subtitle="'EQ-001'" status="'运行中'"/>
                                             <BusinessObject kind="'warehouse'" name="'成品仓'" subtitle="'WH-001'"/>
+                                            <BusinessObject kind="'carton'" name="'瓦楞纸箱'" subtitle="'PK-001'" detail="'规格：标准箱'"/>
                                             <BusinessObject kind="'person'" name="'示例人员'" subtitle="'生产部'" layout="'inline'"/>
                                         </div>
                                     </t>

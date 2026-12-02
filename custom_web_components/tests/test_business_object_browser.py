@@ -26,9 +26,9 @@ class TestBusinessObjectBrowser(HttpCase):
                 search.dispatchEvent(new Event('input', { bubbles: true }));
                 await wait(() => document.querySelectorAll('.o_cwc_component_entry').length === 1);
                 const root = document.querySelector('.o_cwc_object_examples');
-                check(root.querySelectorAll('.o_cwc_business_object').length === 6, 'Five objects and inline sample');
+                check(root.querySelectorAll('.o_cwc_business_object').length === 7, 'Six objects and inline sample');
                 await wait(() => [...root.querySelectorAll('img')].every(img => img.complete && img.naturalWidth));
-                check(root.querySelectorAll('img').length === 4, 'Four realistic object images; no generated people');
+                check(root.querySelectorAll('img').length === 5, 'Five realistic object images; no generated people');
                 for (const image of root.querySelectorAll('img')) {
                     check(getComputedStyle(image).objectFit === 'contain', 'Artwork is not cropped');
                     const containerStyle = getComputedStyle(image.parentElement);

@@ -6,6 +6,7 @@ export const BUSINESS_OBJECT_TYPES = Object.freeze({
     product: "产品",
     equipment: "设备",
     warehouse: "仓库",
+    carton: "纸箱",
 });
 
 export class BusinessObjectVisual extends Component {

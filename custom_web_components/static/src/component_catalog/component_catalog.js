@@ -253,9 +253,9 @@ export const COMPONENT_GROUPS = [
                 "business-object",
                 "业务对象",
                 "Business Object",
-                "统一展示人员、部门、产品、设备与仓库，支持图片及写实立体默认图。",
+                "统一展示人员、部门、产品、设备、仓库与纸箱，支持图片及写实立体默认图。",
                 `<BusinessObject kind="'person'" name="'示例人员'" subtitle="'生产部'"/>`,
-                "人员 部门 产品 设备 仓库 SVG person department product equipment warehouse",
+                "人员 部门 产品 设备 仓库 纸箱 包装 SVG person department product equipment warehouse carton packaging",
             ),
             entry(
                 "badge",
