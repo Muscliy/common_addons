@@ -40,14 +40,19 @@
     align-items: center;
     justify-content: center;
     flex: 0 0 auto;
-    width: 56px;
-    height: 56px;
+    width: 72px;
+    height: 72px;
     overflow: hidden;
     border-radius: 8px;
     color: $o-brand-primary;
-    background: rgba($o-brand-primary, .08);
+    background: transparent;
 
-    &.o_cwc_object_person { border-radius: 50%; }
+    &.o_cwc_object_person {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: rgba($o-brand-primary, .08);
+    }
     img { width: 100%; height: 100%; object-fit: contain; }
     &.o_cwc_object_person img { object-fit: cover; }
 }
@@ -71,7 +76,7 @@
     padding: 0;
     border: 0;
     background: transparent;
-    .o_cwc_object_visual { width: 32px; height: 32px; }
+    .o_cwc_object_visual, .o_cwc_object_visual.o_cwc_object_person { width: 32px; height: 32px; }
     .o_cwc_object_name { font-size: 13px; }
 }
 

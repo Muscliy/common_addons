@@ -2,8 +2,8 @@
 <templates xml:space="preserve">
     <t t-name="custom_web_components.BusinessObjectVisual">
         <span class="o_cwc_object_visual" t-att-class="{ 'o_cwc_object_person': kind === 'person' }" aria-hidden="true">
-            <img t-if="props.imageUrl &amp;&amp; !state.imageFailed" t-att-src="props.imageUrl" alt=""
-                 t-on-error="() => { this.state.imageFailed = true; }"/>
+            <img t-if="imageUrl" t-att-src="imageUrl" alt=""
+                 t-on-error="onImageError"/>
             <span t-else="" class="o_cwc_object_symbol" t-att-style="iconStyle"/>
         </span>
     </t>

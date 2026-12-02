@@ -151,9 +151,9 @@ OCB 19 后续升级重点复核：
 - `BusinessObject`：必填 `kind`、`name`；可选 `subtitle`、`detail`、`imageUrl`、`status`、`onOpen`。`layout` 默认 `card`，也支持 `inline`。名称与副标题相同时自动省略副标题；状态先采用中性标签，业务状态判断由调用方负责。
 - `BusinessObjectVisual`：必填 `kind`；可选 `imageUrl`。仅作装饰，调用方必须另行提供对象名称。
 - `kind` 支持 `person`、`department`、`product`、`equipment`、`warehouse`；未知值回退产品图标。SVG 集中在 `static/src/img/business_object/`，通过 CSS mask 跟随主题操作色。
-- `imageUrl` 优先于 SVG；加载失败回退 SVG，更换图片地址后重新尝试。人员图片按头像裁切，其他对象图片完整展示。
+- `imageUrl` 优先；加载失败时部门、产品、设备、仓库回退透明底写实立体 PNG，PNG 仍失败则回退 SVG。更换图片地址或对象类型后重新尝试。人员保留头像／简洁 SVG，不使用生成的人像；人员图片按头像裁切，其他对象图片完整展示。
 - 通过 `onOpen` 提供打开详情行为后，整体渲染为原生按钮，支持键盘操作；组件本身不查询业务数据或绕过记录权限。
-- 现有模具和设备类别素材继续由原业务模块管理，调用方可通过 `imageUrl` 复用；公共组件不依赖业务模块。本次仅增加公共能力及组件目录样例，业务页面按需接入。
+- 模具保持原业务模块的现有素材；公共设备默认图使用现有注塑机图的 512px 静态副本，避免公共组件依赖业务模块。其他设备类别可由调用方通过 `imageUrl` 传入。本次仅增加公共能力及组件目录样例，业务页面按需接入。
 
 ```xml
 <BusinessObject kind="'person'" name="employee.name" subtitle="employee.department"
@@ -161,3 +161,5 @@ OCB 19 后续升级重点复核：
 ```
 
 查看入口：开发工具 → 组件 → 搜索“业务对象”。
+
+写实默认图位于 `static/src/img/business_object/*-rendered-v1.png`：部门为办公楼，产品为塑料壳体，仓库为仓储建筑，设备为既有注塑机。均为透明底 512px PNG，使用 72px 无色底容器完整展示；人员仍为 56px 头像。生成工具、完整提示词及设备素材来源保存在同目录 `artwork-sources.json`。SVG 仅用作人员默认图和其他图像加载失败后的最后回退，不以 SVG 包装位图。

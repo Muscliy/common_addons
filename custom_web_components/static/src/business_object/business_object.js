@@ -16,16 +16,35 @@ export class BusinessObjectVisual extends Component {
     };
 
     setup() {
-        this.state = useState({ imageFailed: false });
+        this.state = useState({ imageFailed: false, artworkFailed: false });
         onWillUpdateProps((next) => {
-            if (next.imageUrl !== this.props.imageUrl) {
+            if (next.imageUrl !== this.props.imageUrl || next.kind !== this.props.kind) {
                 this.state.imageFailed = false;
+                this.state.artworkFailed = false;
             }
         });
     }
 
     get kind() {
         return Object.hasOwn(BUSINESS_OBJECT_TYPES, this.props.kind) ? this.props.kind : "product";
+    }
+
+    get imageUrl() {
+        if (this.props.imageUrl && !this.state.imageFailed) {
+            return this.props.imageUrl;
+        }
+        if (this.kind !== "person" && !this.state.artworkFailed) {
+            return `/custom_web_components/static/src/img/business_object/${this.kind}-rendered-v1.png`;
+        }
+        return "";
+    }
+
+    onImageError() {
+        if (this.props.imageUrl && !this.state.imageFailed) {
+            this.state.imageFailed = true;
+        } else {
+            this.state.artworkFailed = true;
+        }
     }
 
     get iconStyle() {

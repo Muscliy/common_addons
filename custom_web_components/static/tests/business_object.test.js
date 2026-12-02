@@ -7,14 +7,16 @@ import { BusinessObject, BusinessObjectVisual } from "@custom_web_components/bus
 
 describe.current.tags("cwc", "business-object");
 
-test("missing and unknown images retain readable identity and a safe default icon", async () => {
+test("unknown objects use a safe default artwork and retain readable identity", async () => {
     await mountWithCleanup(BusinessObject, {
         props: { kind: "../invalid", name: "CP-001", subtitle: "CP-001", status: "待使用" },
     });
     expect(".o_cwc_object_name").toHaveText("CP-001");
     expect(".o_cwc_object_subtitle").toHaveCount(0);
     expect(".o_cwc_object_status").toHaveText("待使用");
-    expect(".o_cwc_object_visual img").toHaveCount(0);
+    expect(".o_cwc_object_visual img").toHaveCount(1);
+    queryOne(".o_cwc_object_visual img").dispatchEvent(new Event("error"));
+    await animationFrame();
     expect(queryOne(".o_cwc_object_symbol").style.cssText).toInclude("product.svg");
     expect("button.o_cwc_business_object").toHaveCount(0);
 });
@@ -61,4 +63,26 @@ test("long names wrap inside a narrow card and shared theme tokens control surfa
     expect(getComputedStyle(card).backgroundColor).toBe("rgb(30, 35, 40)");
     expect(getComputedStyle(card).color).toBe("rgb(240, 240, 240)");
     expect(card.scrollWidth <= card.clientWidth).toBe(true);
+});
+
+
+test("custom images fall back through category artwork to SVG and retry on kind change", async () => {
+    class Host extends Component {
+        static components = { BusinessObjectVisual };
+        static props = {};
+        static template = xml`<BusinessObjectVisual kind="state.kind" imageUrl="'/custom.png'"/>`;
+        setup() { this.state = useState({ kind: "warehouse" }); }
+    }
+    const host = await mountWithCleanup(Host);
+    queryOne(".o_cwc_object_visual img").dispatchEvent(new Event("error"));
+    await animationFrame();
+    expect(".o_cwc_object_visual img").toHaveCount(1);
+    expect(".o_cwc_object_symbol").toHaveCount(0);
+    queryOne(".o_cwc_object_visual img").dispatchEvent(new Event("error"));
+    await animationFrame();
+    expect(queryOne(".o_cwc_object_symbol").style.cssText).toInclude("warehouse.svg");
+    host.state.kind = "department";
+    await animationFrame();
+    expect(".o_cwc_object_visual img").toHaveCount(1);
+    expect(".o_cwc_object_symbol").toHaveCount(0);
 });

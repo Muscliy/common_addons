@@ -27,6 +27,13 @@ class TestBusinessObjectBrowser(HttpCase):
                 await wait(() => document.querySelectorAll('.o_cwc_component_entry').length === 1);
                 const root = document.querySelector('.o_cwc_object_examples');
                 check(root.querySelectorAll('.o_cwc_business_object').length === 6, 'Five objects and inline sample');
+                await wait(() => [...root.querySelectorAll('img')].every(img => img.complete && img.naturalWidth));
+                check(root.querySelectorAll('img').length === 4, 'Four realistic object images; no generated people');
+                for (const image of root.querySelectorAll('img')) {
+                    check(getComputedStyle(image).objectFit === 'contain', 'Artwork is not cropped');
+                    const containerStyle = getComputedStyle(image.parentElement);
+                    check(containerStyle.backgroundColor === 'rgba(0, 0, 0, 0)', 'No colored background tile');
+                }
                 for (const symbol of root.querySelectorAll('.o_cwc_object_symbol')) {
                     const mask = getComputedStyle(symbol).maskImage;
                     check(mask !== 'none', 'SVG mask is active');
