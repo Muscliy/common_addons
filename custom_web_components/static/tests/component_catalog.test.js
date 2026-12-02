@@ -26,7 +26,7 @@ test("catalog covers all component families with unique entries", () => {
         "data-display",
         "feedback",
     ]);
-    expect(COMPONENT_COUNT).toBe(39);
+    expect(COMPONENT_COUNT).toBe(40);
     expect(ids).toHaveLength(components.length);
     expect(ids).toInclude("button");
     expect(ids).toInclude("table");

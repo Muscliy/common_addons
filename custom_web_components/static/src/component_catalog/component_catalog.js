@@ -7,6 +7,8 @@ import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { IndicatorProgress } from "@custom_web_components/indicator_progress/indicator_progress";
 
+import { BusinessObject } from "@custom_web_components/business_object/business_object";
+
 const entry = (id, name, englishName, description, snippet, keywords = "") => ({
     id,
     name,
@@ -248,6 +250,14 @@ export const COMPONENT_GROUPS = [
         description: "以可扫描的形式呈现状态和业务数据。",
         components: [
             entry(
+                "business-object",
+                "业务对象",
+                "Business Object",
+                "统一展示人员、部门、产品、设备与仓库，支持图片及默认 SVG。",
+                `<BusinessObject kind="'person'" name="'示例人员'" subtitle="'生产部'"/>`,
+                "人员 部门 产品 设备 仓库 SVG person department product equipment warehouse",
+            ),
+            entry(
                 "badge",
                 "徽标",
                 "Badge",
@@ -386,7 +396,7 @@ export const COMPONENT_COUNT = COMPONENT_GROUPS.reduce(
 
 export class ComponentCatalog extends Component {
     static template = "custom_web_components.ComponentCatalog";
-    static components = { Dropdown, DropdownItem, IndicatorProgress };
+    static components = { Dropdown, DropdownItem, IndicatorProgress, BusinessObject };
     static props = ["*"];
 
     setup() {

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="custom_web_components.BusinessObjectVisual">
+        <span class="o_cwc_object_visual" t-att-class="{ 'o_cwc_object_person': kind === 'person' }" aria-hidden="true">
+            <img t-if="props.imageUrl &amp;&amp; !state.imageFailed" t-att-src="props.imageUrl" alt=""
+                 t-on-error="() => { this.state.imageFailed = true; }"/>
+            <span t-else="" class="o_cwc_object_symbol" t-att-style="iconStyle"/>
+        </span>
+    </t>
+    <t t-name="custom_web_components.BusinessObject">
+        <t t-tag="props.onOpen ? 'button' : 'div'" class="o_cwc_business_object"
+           t-att-class="{ 'o_cwc_object_inline': props.layout === 'inline', 'o_cwc_object_card': props.layout === 'card', 'o_cwc_object_interactive': !!props.onOpen }"
+           t-att-type="props.onOpen ? 'button' : undefined" t-on-click="open">
+            <BusinessObjectVisual kind="props.kind" imageUrl="props.imageUrl"/>
+            <span class="o_cwc_object_content">
+                <span class="o_cwc_object_heading">
+                    <strong class="o_cwc_object_name" t-esc="props.name"/>
+                    <span t-if="props.status" class="o_cwc_object_status" t-esc="props.status"/>
+                </span>
+                <span t-if="props.subtitle &amp;&amp; props.subtitle !== props.name" class="o_cwc_object_subtitle" t-esc="props.subtitle"/>
+                <span t-if="props.detail" class="o_cwc_object_detail" t-esc="props.detail"/>
+            </span>
+        </t>
+    </t>
+</templates>

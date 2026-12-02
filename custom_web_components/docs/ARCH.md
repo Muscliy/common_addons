@@ -50,7 +50,7 @@
 11. service 按 scope 串行保存/重置，不缓存读取，避免跨挂载组件的旧缓存；普通 ORM 用 env.uid 建立 owner domain。
 12. Playground 的菜单 server action 调用 open_playground，先检查原用户和环境再按需 seed，再通过标准 _for_xml_id 返回受保护 window action。仅此固定动作的安全元数据使用 sudo 读取，兼容项目主题在 core 读取前检查动作字段；Demo 数据操作始终保留原用户。
 13. 主题色板 client action 在浏览器挂载后读取当前编译资产中的 SCSS 令牌、标准颜色工具类与 Alert 组件计算样式，标准化为 HEX/RGBA 展示；点击色块仅复制已渲染的颜色值，不读写数据库。
-14. 组件目录 client action 由静态元数据生成分类、搜索和代码片段，当前覆盖基础、布局、导航、数据录入、数据展示、反馈 6 类 39 种组件；示例复用已加载的 Odoo/Bootstrap 样式及 Dropdown、ConfirmationDialog、notification service，不加载外部资源，不读写业务数据。
+14. 组件目录 client action 由静态元数据生成分类、搜索和代码片段，当前覆盖基础、布局、导航、数据录入、数据展示、反馈 6 类 40 种组件；示例复用已加载的 Odoo/Bootstrap 样式及 Dropdown、ConfirmationDialog、notification service，不加载外部资源，不读写业务数据。
 15. `IndicatorProgress` 是正式公共 Owl 组件，输入 actual、target、tone、ariaLabel 及可选 actualText/targetText；组件用 Odoo SCSS 主题变量生成胶囊形全圆角中性底轨和目标文本，实际填充继承底轨圆角，目标刻度采用 7×19px 的深色边框、浅色背景与双层阴影，以 actual/target 中较大值作为比例尺上限，因此实际值超过目标时填充越过目标线并延伸到轨道末端。tone 只接受 success、warning、danger 并通过系统语义色工具类着色；阈值判断和显示文本格式化由调用方负责。
 
 ## 4. Integration & External APIs
@@ -114,3 +114,11 @@
 - 标记内不能出现块级包装：Odoo 字段渲染为 div.o_field_widget > div.o_many2one > a，任一层为 block 都会让括号、单位分成三行，并让 flex 行把标记压到 1 个字符宽。共享规则把包装层和 o_many2one 都收敛为 inline，并禁止标记收缩。
 - o_goal_unit_row 把数值输入框限制为 12rem（最小 6rem），使单位紧跟输入框，而不是被推到整行末端；消费者为 custom_hr_indicator 的指标模板、部门/员工指标和“创建下级指标”向导表单，以及 yabo_strategy 的目标与战术表单。custom_hr_indicator 不再依赖 yabo_strategy 的私有样式。
 - 修改时同步 DESIGN.md，并在真实表单的桌面与窄屏宽度检查单位不换行、不溢出、输入框仍可读写。
+
+### Shared business object identity
+
+- `static/src/business_object/` exports `BusinessObject` (card/inline, optional native-button drilldown) and `BusinessObjectVisual` (decorative image/SVG fallback). Both are registered in backend assets and used by the local component catalog.
+- The shared SVG catalog covers person, department, product, equipment and warehouse; only predefined keys resolve static asset URLs. Unknown keys use product. Image failure switches to the category SVG; a changed image URL clears the failed state.
+- Caller supplies names, metadata, image URLs and navigation callbacks. No ORM, database fields, ACL changes or business dependencies. Existing mold/equipment artwork remains in its owning module and can be supplied as an image URL.
+- Surfaces/text/borders consume shared theme tokens with native SCSS fallbacks. SVG uses CSS mask/currentColor. Names wrap, identical subtitles are omitted, noninteractive cards are plain containers, interactive cards use native buttons with focus feedback. No automatic replacement of existing business views.
+- HOOT coverage: failed-image recovery, unknown keys, duplicate subtitle, navigation, narrow layout and theme token overrides; existing catalog tests cover the added entry.

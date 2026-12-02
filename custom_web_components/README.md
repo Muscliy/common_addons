@@ -21,7 +21,7 @@ sh scripts/start-local.sh local
 
 主题色目录位于 **开发工具 → 主题**。页面按主题语义、品牌与动作、语义文字、中性色阶、基础色谱、界面基础和提示组件分组，展示当前浏览器实际加载的颜色值；点击任意色块可复制 HEX/RGBA。色板只读，不修改主题或业务数据。
 
-组件目录位于 **开发工具 → 组件**。页面像组件参考手册一样按基础、布局、导航、数据录入、数据展示、反馈分为 6 类，逐项展示 39 种组件的中文名、英文名、用途、实时示例和可复制代码；顶部支持中英文及用途关键词搜索。“指标进度”用中性底轨、实际值填充和目标值竖线表达进度，实际值可越过目标线，并支持系统成功/警告/危险三种语义色；标签页、分页、下拉菜单、开关、普通进度、通知与确认弹窗也可直接交互。目录复用当前 Odoo/Bootstrap 资产，不新增第三方依赖，也不读写业务数据。
+组件目录位于 **开发工具 → 组件**。页面像组件参考手册一样按基础、布局、导航、数据录入、数据展示、反馈分为 6 类，逐项展示 40 种组件的中文名、英文名、用途、实时示例和可复制代码；顶部支持中英文及用途关键词搜索。“指标进度”用中性底轨、实际值填充和目标值竖线表达进度，实际值可越过目标线，并支持系统成功/警告/危险三种语义色；标签页、分页、下拉菜单、开关、普通进度、通知与确认弹窗也可直接交互。目录复用当前 Odoo/Bootstrap 资产，不新增第三方依赖，也不读写业务数据。
 
 仅以下三个进程变量同时满足条件时开放：
 
@@ -106,7 +106,7 @@ JSON 空对象在 Odoo 18 Json 字段中归一为空值，读取 API 统一返�
 - `static/src/utils/`：纯布局运算，不依赖 DOM。
 - `static/src/indicator_progress/`：正式可复用的指标进度 Owl 组件。
 - `static/src/list_view/`：Controller、Renderer、宽度 hook、OWL 模板和样式。
-- `static/src/component_catalog/`：本地开发组件参考 client action、39 项目录元数据、实时交互示例与响应式布局。
+- `static/src/component_catalog/`：本地开发组件参考 client action、40 项目录元数据、实时交互示例与响应式布局。
 - `static/src/theme_palette/`：本地开发主题色板 client action、颜色令牌目录与运行时 computed style 读取。
 - `dev/playground/`：开发专用模型、环境保护、视图、菜单及按需数据生成；与正式组件分目录。
 - `tests/`、`static/tests/`：Odoo TransactionCase/HttpCase 与 HOOT。
@@ -143,3 +143,21 @@ OCB 19 后续升级重点复核：
 7. 服务端 `check_access` / `get_view(s)`、动作 `_get_action_dict` 和菜单 `_visible_menu_ids` 入口。
 
 统一扩展依赖原生 setup、列渲染与菜单模板，升级时必须回归以上覆盖点和专用列表业务行为。
+
+## 业务对象展示
+
+公共 Owl 组件 `BusinessObject`、`BusinessObjectVisual` 位于 `@custom_web_components/business_object/business_object`。
+
+- `BusinessObject`：必填 `kind`、`name`；可选 `subtitle`、`detail`、`imageUrl`、`status`、`onOpen`。`layout` 默认 `card`，也支持 `inline`。名称与副标题相同时自动省略副标题；状态先采用中性标签，业务状态判断由调用方负责。
+- `BusinessObjectVisual`：必填 `kind`；可选 `imageUrl`。仅作装饰，调用方必须另行提供对象名称。
+- `kind` 支持 `person`、`department`、`product`、`equipment`、`warehouse`；未知值回退产品图标。SVG 集中在 `static/src/img/business_object/`，通过 CSS mask 跟随主题操作色。
+- `imageUrl` 优先于 SVG；加载失败回退 SVG，更换图片地址后重新尝试。人员图片按头像裁切，其他对象图片完整展示。
+- 通过 `onOpen` 提供打开详情行为后，整体渲染为原生按钮，支持键盘操作；组件本身不查询业务数据或绕过记录权限。
+- 现有模具和设备类别素材继续由原业务模块管理，调用方可通过 `imageUrl` 复用；公共组件不依赖业务模块。本次仅增加公共能力及组件目录样例，业务页面按需接入。
+
+```xml
+<BusinessObject kind="'person'" name="employee.name" subtitle="employee.department"
+                imageUrl="employee.imageUrl" onOpen="() => this.openEmployee(employee.id)"/>
+```
+
+查看入口：开发工具 → 组件 → 搜索“业务对象”。

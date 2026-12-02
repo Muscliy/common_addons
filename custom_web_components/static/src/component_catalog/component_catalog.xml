@@ -282,6 +282,16 @@
                                     <t t-elif="component.id === 'progress'">
                                         <div class="o_cwc_progress_demo"><div class="d-flex justify-content-between"><span>资料迁移</span><strong t-esc="state.progress + '%'"/></div><div class="progress"><div class="progress-bar" role="progressbar" t-att-style="'width: ' + state.progress + '%'" t-att-aria-valuenow="state.progress" aria-valuemin="0" aria-valuemax="100"/></div><div class="btn-group btn-group-sm"><button type="button" class="btn btn-outline-secondary" t-on-click="() => this.adjustProgress(-10)">−10</button><button type="button" class="btn btn-outline-secondary" t-on-click="() => this.adjustProgress(10)">+10</button></div></div>
                                     </t>
+                                    <t t-elif="component.id === 'business-object'">
+                                        <div class="o_cwc_object_examples">
+                                            <BusinessObject kind="'person'" name="'示例人员'" subtitle="'生产部 · 操作员'" status="'在职'"/>
+                                            <BusinessObject kind="'department'" name="'生产部'" subtitle="'制造中心'"/>
+                                            <BusinessObject kind="'product'" name="'塑料外壳'" subtitle="'CP-001'" detail="'规格：标准型'"/>
+                                            <BusinessObject kind="'equipment'" name="'注塑机 01'" subtitle="'EQ-001'" status="'运行中'"/>
+                                            <BusinessObject kind="'warehouse'" name="'成品仓'" subtitle="'WH-001'"/>
+                                            <BusinessObject kind="'person'" name="'示例人员'" subtitle="'生产部'" layout="'inline'"/>
+                                        </div>
+                                    </t>
                                     <t t-elif="component.id === 'indicator-progress'">
                                         <div class="o_cwc_indicator_progress_demo">
                                             <div>

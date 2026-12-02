@@ -1,0 +1,94 @@
+.o_cwc_business_object {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    max-width: 100%;
+    font: inherit;
+    text-align: start;
+    color: var(--o-theme-ink, #{$o-main-text-color});
+
+    .o_cwc_object_content {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .o_cwc_object_heading {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .o_cwc_object_name { font-size: 15px; }
+    .o_cwc_object_subtitle { color: var(--o-theme-muted, #{$o-main-color-muted}); }
+    .o_cwc_object_detail { font-size: 12px; }
+    .o_cwc_object_status {
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 12px;
+        background: var(--o-theme-surface-soft, #{$o-gray-100});
+    }
+}
+
+.o_cwc_object_visual {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 56px;
+    height: 56px;
+    overflow: hidden;
+    border-radius: 8px;
+    color: $o-brand-primary;
+    background: rgba($o-brand-primary, .08);
+
+    &.o_cwc_object_person { border-radius: 50%; }
+    img { width: 100%; height: 100%; object-fit: contain; }
+    &.o_cwc_object_person img { object-fit: cover; }
+}
+
+.o_cwc_object_symbol {
+    width: 60%;
+    height: 60%;
+    background: currentColor;
+    mask: var(--cwc-object-icon) center / contain no-repeat;
+}
+
+.o_cwc_object_card {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid var(--o-theme-line, #{$border-color});
+    border-radius: 10px;
+    background: var(--o-theme-surface, #{$o-view-background-color});
+}
+
+.o_cwc_object_inline {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    .o_cwc_object_visual { width: 32px; height: 32px; }
+    .o_cwc_object_name { font-size: 13px; }
+}
+
+.o_cwc_object_interactive {
+    min-height: 36px;
+    cursor: pointer;
+    &:hover { background: rgba($o-brand-primary, .06); }
+    &:focus-visible { outline: 2px solid $o-brand-primary; outline-offset: 2px; }
+}
+
+.o_cwc_object_examples {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+    width: 100%;
+}
+
+@media (max-width: 650px) {
+    .o_cwc_object_examples { grid-template-columns: 1fr; }
+}
