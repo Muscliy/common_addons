@@ -1,7 +1,7 @@
 {
     'name': '公共 Web 组件',
     'summary': '可持续扩展的 Web/UI 组件及本地 Component Playground',
-    'version': '19.0.1.5.1',
+    'version': '19.0.1.6.0',
     'category': 'Hidden/Tools',
     'license': 'LGPL-3',
     'depends': ['web'],
@@ -34,8 +34,10 @@
             'custom_web_components/static/src/component_catalog/*.js',
             'custom_web_components/static/src/component_catalog/*.xml',
             'custom_web_components/static/src/component_catalog/*.scss',
+            'custom_web_components/static/src/company_switch/*.js',
         ],
         'web.assets_unit_tests': [
+            'custom_web_components/static/src/company_switch/*.js',
             'custom_web_components/static/tests/*.test.js',
         ],
     },

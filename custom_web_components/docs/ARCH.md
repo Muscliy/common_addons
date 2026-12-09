@@ -52,6 +52,7 @@
 13. 主题色板 client action 在浏览器挂载后读取当前编译资产中的 SCSS 令牌、标准颜色工具类与 Alert 组件计算样式，标准化为 HEX/RGBA 展示；点击色块仅复制已渲染的颜色值，不读写数据库。
 14. 组件目录 client action 由静态元数据生成分类、搜索和代码片段，当前覆盖基础、布局、导航、数据录入、数据展示、反馈 6 类 40 种组件；示例复用已加载的 Odoo/Bootstrap 样式及 Dropdown、ConfirmationDialog、notification service，不加载外部资源，不读写业务数据。
 15. `IndicatorProgress` 是正式公共 Owl 组件，输入 actual、target、tone、ariaLabel 及可选 actualText/targetText；组件用 Odoo SCSS 主题变量生成胶囊形全圆角中性底轨和目标文本，实际填充继承底轨圆角，目标刻度采用 7×19px 的深色边框、浅色背景与双层阴影，以 actual/target 中较大值作为比例尺上限，因此实际值超过目标时填充越过目标线并延伸到轨道末端。tone 只接受 success、warning、danger 并通过系统语义色工具类着色；阈值判断和显示文本格式化由调用方负责。
+16. 公司切换补丁覆盖原生 `CompanySelector.switchCompany`：`loginto` 清空其他选择后只保留目标公司，`toggle` 仅增删目标公司本身，不再按 `child_ids` 联动。该行为与公司树数据解耦，父子公司仍保留展示层级；只有勾选多家并确认后，`allowed_company_ids` 才包含多家公司用于合并统计。
 
 ## 4. Integration & External APIs
 
@@ -79,8 +80,8 @@
 
 ### Assets and tests
 
-- web.assets_backend: services/utils/list_view、indicator_progress、component_catalog、theme_palette 与 form 的 JS + OWL XML + SCSS。
-- web.assets_unit_tests: static/tests/*.test.js，tag cwc。
+- web.assets_backend: services/utils/list_view、company_switch、indicator_progress、component_catalog、theme_palette 与 form 的 JS + OWL XML + SCSS。
+- web.assets_unit_tests: company_switch 补丁与 static/tests/*.test.js，tag cwc。
 - tests/: TransactionCase 验证权限/配置/环境矩阵；HttpCase Chrome 验证真实跨会话持久化并执行 HOOT。
 - 无外部 API、Token 或新增运行时依赖。
 
@@ -90,6 +91,7 @@
 - 没有实际数据库 view ID 的 ad-hoc 列表无保存入口；手写 HTML 表格、透视表不属于 ListRenderer。自定义组件须调用原生 setup 并保留原生菜单模板扩展点。明细按父视图与完整关系字段路径隔离，路径超过 key 的 128 字符限制时不提供保存入口；不以记录临时 ID 作为布局作用域。
 - 重复同名字段、row handle、按钮组、widget 和动态 properties 保持槽位；这类字段不开放移动和固定；普通重复字段共享显隐配置，handle/动态 property 等结构列保持系统显隐。
 - `cwc_sticky_end` 是独立的视图默认行为，可固定末尾按钮组或字段，不改变个人偏好 JSON；对继承原生 Renderer 的列表生效。
+- 公司切换的点击单位是公司本身，不是公司树分支。保留 `parent_id` 只影响公司菜单的层级展示，不再让父公司自动带入子公司；若未来需要“选择集团自动包含所有子公司”，必须恢复或另建明确的集团选择入口，不能依赖当前补丁。
 - 首次使用沿用 XML 初始显隐，保存后普通字段及 optional 字段均由用户/view 偏好控制，并保证最低字段数量。系统隐藏字段和权限裁剪优先，旧浏览器 localStorage 不迁移。该策略自 19.0.1.5.1 起替代“非 optional 必须显示”的旧限制。
 - 宽度支持正整数或 px；不支持百分比。显式宽度小于内容时截断/换行，超出容器则横向滚动；不保证原生自适应算法的逐像素结果。
 - 宽度测量只读取当前表格首行表头，并要求数据列表头与活动字段对应；简历时间线等合并字段的自定义模板、缺失表头的模板保留自身宽度，不应用持久化列宽。

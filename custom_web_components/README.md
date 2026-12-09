@@ -106,6 +106,7 @@ JSON 空对象在 Odoo 18 Json 字段中归一为空值，读取 API 统一返�
 - `static/src/utils/`：纯布局运算，不依赖 DOM。
 - `static/src/indicator_progress/`：正式可复用的指标进度 Owl 组件。
 - `static/src/list_view/`：Controller、Renderer、宽度 hook、OWL 模板和样式。
+- `static/src/company_switch/`：公司切换的独立选择行为，保留原生公司菜单和勾选框。
 - `static/src/component_catalog/`：本地开发组件参考 client action、40 项目录元数据、实时交互示例与响应式布局。
 - `static/src/theme_palette/`：本地开发主题色板 client action、颜色令牌目录与运行时 computed style 读取。
 - `dev/playground/`：开发专用模型、环境保护、视图、菜单及按需数据生成；与正式组件分目录。
@@ -118,6 +119,10 @@ Renderer 根据实际 `env.config.viewId/viewType` 构造作用域。顶层列�
 没有实际视图 ID 的临时列表、手写 HTML 表格、透视表和电子表格不具备该列表持久化入口；自定义组件如完全替换了原生菜单模板或未调用原生 setup，仍需保留相应原生扩展点。宽度和固定样式只作用于列表自身的表格，列顺序仍由 OWL 渲染，不移动 th/td。
 
 新增 Form/Dialog/Widget/Field/OWL Component：在 `static/src/` 下建立对应功能目录，通过标准 registry 注册，按需增加 `components/`；调用 `component_preference` 并选用独立 component_type/key。将资产显式加入 manifest。Playground 示例集中加到 `dev/playground/`，所有新 Demo 模型/动作必须复用相同服务端保护；新表使用 `abt_` 前缀。不要把 demo 数据放进正式 manifest 的 data/demo 自动加载。
+
+## 公司切换
+
+点击公司名称始终只选中该家公司；公司树中的父子公司不因点击名称而联动。勾选框按公司逐个加入或移出当前可见公司，只有明确勾选多家并点击“确认”后，列表、看板和组织架构才合并显示多家的数据。该行为覆盖 Odoo 原生“选中父公司自动包含子公司”和“多选状态下点击名称保留其他勾选”的默认逻辑，但保留公司树的展示层级和 `allowed_company_ids` 多公司统计机制。
 
 ## 验证与升级
 
