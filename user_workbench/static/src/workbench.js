@@ -3,6 +3,20 @@ import { Dialog } from "@web/core/dialog/dialog";
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
+import { Layout } from "@web/search/layout";
+
+const DEFAULT_PREVIEW = 5;
+const MAX_PREVIEW = 15;
+
+class WorkbenchApps extends Component {
+    static template = "user_workbench.Apps";
+    static components = { Dialog };
+    static props = ["apps", "open", "close"];
+
+    setup() {
+        this.title = _t("All apps");
+    }
+}
 
 class WorkbenchDetails extends Component {
     static template = "user_workbench.Details";
@@ -23,54 +37,21 @@ class WorkbenchDetails extends Component {
     }
 }
 
-class Workbench extends Component {
-    static template = "user_workbench.Home";
-    static props = ["*"];
+class WorkbenchEditor extends Component {
+    static template = "user_workbench.Editor";
+    static components = { Dialog };
+    static props = ["cards", "catalog", "settings", "save", "reset", "close"];
 
     setup() {
-        this.orm = useService("orm");
-        this.action = useService("action");
-        this.dialog = useService("dialog");
+        this.title = _t("Edit workbench");
         this.state = useState({
-            data: null, draft: null, busy: false, error: "", options: {}, settings: [], dragged: null,
-        });
-        onWillStart(() => this.refresh());
-    }
-
-    request(method, args = []) {
-        return this.orm.call("user.workbench", method, args);
-    }
-
-    async run(callback) {
-        if (this.state.busy) {
-            return;
-        }
-        this.state.busy = true;
-        this.state.error = "";
-        try {
-            await callback();
-        } catch (error) {
-            this.state.error = error.data?.message || _t("Unable to load the workbench. Try refreshing.");
-        } finally {
-            this.state.busy = false;
-        }
-    }
-
-    refresh() {
-        return this.run(async () => {
-            this.state.data = await this.request("get_workbench");
-        });
-    }
-
-    edit() {
-        return this.run(async () => {
-            const editable = Object.entries(this.state.data.catalog).filter(([, item]) => item.settings);
-            this.state.settings = (await Promise.all(editable.map(([key]) => this.request("get_card", [key]))))
-                .flatMap((card) => card.settings || []);
-            this.state.options = Object.fromEntries(
-                this.state.settings.map((setting) => [setting.key, [...setting.selected]])
-            );
-            this.state.draft = this.state.data.cards.map((card) => card.key);
+            draft: this.props.cards.map((card) => card.key),
+            options: Object.fromEntries(
+                this.props.settings.map((setting) => [setting.key, [...setting.selected]])
+            ),
+            dragged: null,
+            busy: false,
+            error: "",
         });
     }
 
@@ -103,31 +84,120 @@ class Workbench extends Component {
     }
 
     drop(key) {
-        const dragged = this.state.dragged;
+        const draft = this.state.draft;
+        const from = draft.indexOf(this.state.dragged);
         this.state.dragged = null;
-        if (dragged && dragged !== key) {
-            this.move(dragged, this.state.draft.indexOf(key) - this.state.draft.indexOf(dragged));
+        if (from !== -1 && draft[from] !== key) {
+            const target = draft.indexOf(key);
+            const [card] = draft.splice(from, 1);
+            draft.splice(target, 0, card);
+        }
+    }
+
+    async apply(callback) {
+        if (this.state.busy) {
+            return;
+        }
+        this.state.busy = true;
+        this.state.error = "";
+        try {
+            await callback();
+            this.props.close();
+        } catch (error) {
+            this.state.error = error.data?.message || _t("Unable to save the workbench layout. Try again.");
+        } finally {
+            this.state.busy = false;
         }
     }
 
     save() {
-        return this.run(async () => {
-            this.state.data = await this.request("save_layout", [
-                [...this.state.draft], { ...this.state.options },
-            ]);
-            this.cancel();
-        });
+        return this.apply(() => this.props.save([...this.state.draft], { ...this.state.options }));
     }
 
     reset() {
+        return this.apply(() => this.props.reset());
+    }
+}
+
+class Workbench extends Component {
+    static template = "user_workbench.Home";
+    static components = { Layout };
+    static props = ["*"];
+
+    setup() {
+        this.orm = useService("orm");
+        this.action = useService("action");
+        this.dialog = useService("dialog");
+        this.menu = useService("menu");
+        this.state = useState({ data: null, busy: false, error: "" });
+        onWillStart(() => this.refresh());
+    }
+
+    request(method, args = []) {
+        return this.orm.call("user.workbench", method, args);
+    }
+
+    async run(callback) {
+        if (this.state.busy) {
+            return;
+        }
+        this.state.busy = true;
+        this.state.error = "";
+        try {
+            await callback();
+        } catch (error) {
+            this.state.error = error.data?.message || _t("Unable to load the workbench. Try refreshing.");
+        } finally {
+            this.state.busy = false;
+        }
+    }
+
+    async update(method, args) {
+        this.state.data = await this.request(method, args);
+    }
+
+    refresh() {
+        return this.run(() => this.update("get_workbench"));
+    }
+
+    edit() {
         return this.run(async () => {
-            this.state.data = await this.request("reset_layout");
-            this.cancel();
+            const { catalog, cards } = this.state.data;
+            const editable = Object.entries(catalog).filter(([, item]) => item.settings);
+            const settings = (await Promise.all(editable.map(([key]) => this.request("get_card", [key]))))
+                .flatMap((card) => card.settings || []);
+            this.dialog.add(WorkbenchEditor, {
+                cards,
+                catalog,
+                settings,
+                save: (keys, options) => this.update("save_layout", [keys, options]),
+                reset: () => this.update("reset_layout"),
+            });
         });
     }
 
-    cancel() {
-        this.state.draft = null;
+    previewRows(card) {
+        const limit = Number.isInteger(card.preview) && card.preview > 0 ? card.preview : DEFAULT_PREVIEW;
+        return card.rows.slice(0, Math.min(limit, MAX_PREVIEW));
+    }
+
+    get shortcuts() {
+        return this.state.data.cards.filter((card) => card.action);
+    }
+
+    get apps() {
+        return this.menu.getApps().filter((app) => app.actionID);
+    }
+
+    get settingsApp() {
+        return this.apps.find((app) => app.xmlid === "base.menu_administration");
+    }
+
+    showApps() {
+        this.dialog.add(WorkbenchApps, {
+            apps: this.apps,
+            open: (app) => this.menu.selectMenu(app),
+        });
     }
 
     showCard(key, filter = false) {

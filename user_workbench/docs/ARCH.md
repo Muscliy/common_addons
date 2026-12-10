@@ -10,11 +10,11 @@ An OCB 19 client action for internal users. It provides a card catalog and perso
 
 ## Business Logic & Data Flow
 
-The client loads the catalog, selected cards and fixed notices. Users can hide, add, reorder and restore cards. The backend validates card keys and options against the active provider. Card content and notices use the current request user. An existing default is used until the user saves a layout.
+The client loads the catalog, selected cards and fixed notices. Users can hide, add, reorder and restore cards. The backend validates card keys and options against the active provider. Card content and notices use the current request user. An existing default is used until the user saves a layout. The Odoo control panel stays above a responsive multi-column portal. Reading order follows the saved card order from top to bottom in each column. The layout editor uses a native dialog with drag handles and keyboard-accessible reorder buttons. The last full-width section shows shortcuts for the visible cards that provide actions, plus app navigation from the current user's Odoo menus.
 
 ## Integration & External APIs
 
-Modules extend `_card_definitions`, `_card_content`, `_notices`, and, if needed, `_open_row`, `_normalize_options`, or `_default_home`. A card supplies row keys, label text, a native Odoo action or a provider row key, and optional paging or selection controls. The actionable row callback must independently verify that the requested item belongs to the current user and still exists.
+Modules extend `_card_definitions`, `_card_content`, `_notices`, and, if needed, `_open_row`, `_normalize_options`, or `_default_home`. A card supplies row keys, label text, a native Odoo action or a provider row key, and optional paging or selection controls. Card previews default to five rows and accept a positive integer `preview` up to 15. The portal clips the preview independently of provider response size. Details use the provider's `get_card` paging. Quantitative rows may supply formatted `value` and `target` strings and an optional 0–100 `percent` for the progress bar. The actionable row callback must independently verify that the requested item belongs to the current user and still exists.
 
 ## Gotchas & Constraints
 
