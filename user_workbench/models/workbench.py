@@ -14,7 +14,7 @@ class UserWorkbench(models.AbstractModel):
     @api.model
     def _check_internal(self):
         if not self.env.user._is_internal():
-            raise AccessError(self.env._('Only internal users can open the workbench.'))
+            raise AccessError(self.env._('仅内部用户可以打开工作台。'))
 
     @api.model
     def _preference(self):
@@ -36,7 +36,7 @@ class UserWorkbench(models.AbstractModel):
     @api.model
     def _normalize_options(self, options):
         if not isinstance(options, dict) or options:
-            raise ValidationError(self.env._('Invalid workbench options.'))
+            raise ValidationError(self.env._('工作台设置无效。'))
         return {}
 
     @api.model
@@ -75,11 +75,11 @@ class UserWorkbench(models.AbstractModel):
         self._check_internal()
         definitions = self._card_definitions()
         if not isinstance(key, str) or key not in definitions:
-            raise AccessError(self.env._('This workbench card is unavailable.'))
+            raise AccessError(self.env._('此工作台区块不可用。'))
         pref = self._preference().get_preference('workbench', self._name)
         options = self._saved_options(pref or {})
         if type(offset) is not int or not 0 <= offset <= 1_000_000:
-            raise ValidationError(self.env._('Invalid workbench page.'))
+            raise ValidationError(self.env._('工作台页码无效。'))
         content = self._card_content(key, options, full=True, offset=offset, filter_key=filter_key)
         return {'key': key, **definitions[key], **content}
 
@@ -90,7 +90,7 @@ class UserWorkbench(models.AbstractModel):
 
     @api.model
     def _open_row(self, key):
-        raise AccessError(self.env._('This workbench item is unavailable.'))
+        raise AccessError(self.env._('此工作台事项不可用。'))
 
     @api.model
     def save_layout(self, keys, options):
@@ -102,7 +102,7 @@ class UserWorkbench(models.AbstractModel):
             or any(not isinstance(key, str) or key not in definitions for key in keys)
             or len(set(keys)) != len(keys)
         ):
-            raise ValidationError(self.env._('Invalid workbench card selection.'))
+            raise ValidationError(self.env._('所选工作台区块无效。'))
         config = {'cards': keys, 'options': self._normalize_options(options)}
         self._preference().save_preference('workbench', self._name, config=config)
         return self.get_workbench()

@@ -14,7 +14,7 @@ class WorkbenchApps extends Component {
     static props = ["apps", "open", "close"];
 
     setup() {
-        this.title = _t("All apps");
+        this.title = _t("全部应用");
     }
 }
 
@@ -43,7 +43,7 @@ class WorkbenchEditor extends Component {
     static props = ["cards", "catalog", "settings", "save", "reset", "close"];
 
     setup() {
-        this.title = _t("Edit workbench");
+        this.title = _t("编辑布局");
         this.state = useState({
             draft: this.props.cards.map((card) => card.key),
             options: Object.fromEntries(
@@ -104,7 +104,7 @@ class WorkbenchEditor extends Component {
             await callback();
             this.props.close();
         } catch (error) {
-            this.state.error = error.data?.message || _t("Unable to save the workbench layout. Try again.");
+            this.state.error = error.data?.message || _t("无法保存工作台布局，请重试。");
         } finally {
             this.state.busy = false;
         }
@@ -146,7 +146,7 @@ class Workbench extends Component {
         try {
             await callback();
         } catch (error) {
-            this.state.error = error.data?.message || _t("Unable to load the workbench. Try refreshing.");
+            this.state.error = error.data?.message || _t("无法加载工作台，请刷新后重试。");
         } finally {
             this.state.busy = false;
         }
