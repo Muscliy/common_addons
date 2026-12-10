@@ -10,7 +10,7 @@ An OCB 19 client action for internal users. It provides a card catalog and perso
 
 ## Business Logic & Data Flow
 
-The client loads the catalog, selected cards and fixed notices. Users can hide, add, reorder and restore cards. The backend validates card keys and options against the active provider. Card content and notices use the current request user. An existing default is used until the user saves a layout. The Odoo control panel stays above a responsive multi-column portal. Reading order follows the saved card order from top to bottom in each column. The layout editor uses a native dialog with drag handles and keyboard-accessible reorder buttons. The last full-width section shows shortcuts for the visible cards that provide actions, plus app navigation from the current user's Odoo menus.
+The client loads the catalog, selected cards and fixed notices. Users can hide, add, reorder and restore cards. The backend validates card keys and options against the active provider. Card content and notices use the current request user. An existing default is used until the user saves a layout. The Odoo control panel stays above a responsive portal. On desktop, business cards have a shared height with scrolling rows when needed. Narrow layouts use a single column with page scrolling. Reading order follows the saved card order across each row. The layout editor uses a native dialog with drag handles and keyboard-accessible reorder buttons. The compact final section occupies one column and shows shortcuts for the visible cards that provide actions, plus app navigation from the current user's Odoo menus.
 
 ## Integration & External APIs
 

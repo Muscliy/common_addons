@@ -30,21 +30,17 @@
     }
 
     .o_uw_blocks {
-        column-count: 2;
-        column-gap: var(--dashboard-gap);
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        gap: var(--dashboard-gap);
     }
 
     .o_uw_block {
-        display: inline-block;
-        vertical-align: top;
-        width: 100%;
         min-width: 0;
-        margin-bottom: var(--dashboard-gap);
         border: 1px solid var(--dashboard-line);
         border-radius: var(--dashboard-radius);
         background: var(--dashboard-surface);
-        -webkit-column-break-inside: avoid;
-        break-inside: avoid;
 
         > header {
             display: flex;
@@ -83,8 +79,6 @@
             padding: 12px 14px;
         }
     }
-
-    .o_uw_favorites { margin-bottom: 0; }
 
     .o_uw_columns {
         display: flex;
@@ -287,8 +281,23 @@
     .o_uw_settings { margin-top: 16px; }
 }
 
+@media (min-width: 901px) {
+    .o_user_workbench .o_uw_block[data-card] {
+        display: flex;
+        flex-direction: column;
+        block-size: 22rem;
+
+        > :not(.o_uw_rows) { flex-shrink: 0; }
+
+        > .o_uw_rows {
+            min-block-size: 0;
+            overflow-y: auto;
+        }
+    }
+}
+
 @media (max-width: 900px) {
-    .o_user_workbench .o_uw_blocks { column-count: 1; }
+    .o_user_workbench .o_uw_blocks { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 576px) {
