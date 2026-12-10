@@ -61,12 +61,19 @@ class UserWorkbench(models.AbstractModel):
         config = pref or {}
         options = self._saved_options(config)
         keys = self._layout(config, definitions)
+        metric_cards = {key: card['metrics'] for key, card in definitions.items() if card.get('metrics')}
+        contents = {key: self._card_content(key, options) for key in dict.fromkeys([*keys, *metric_cards])}
+        metrics = []
+        for key, card_metrics in metric_cards.items():
+            totals = contents[key].get('totals', {})
+            metrics.extend(
+                {**metric, 'card': key, 'count': totals[metric['key']]}
+                for metric in card_metrics if metric['key'] in totals
+            )
         return {
             'catalog': definitions,
-            'cards': [
-                {'key': key, **definitions[key], **self._card_content(key, options)}
-                for key in keys
-            ],
+            'cards': [{'key': key, **definitions[key], **contents[key]} for key in keys],
+            'metrics': metrics,
             'notices': self._notices(),
         }
 

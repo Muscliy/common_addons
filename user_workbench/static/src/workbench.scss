@@ -10,6 +10,28 @@
         padding: 18px 24px 40px;
     }
 
+    .o_uw_metrics {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: var(--dashboard-gap);
+        margin-bottom: var(--dashboard-gap);
+    }
+
+    .o_uw_metric_title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--dashboard-muted);
+        font-weight: 600;
+    }
+
+    .o_uw_metric_count {
+        color: var(--dashboard-ink);
+        font-size: var(--dashboard-kpi-size);
+        font-variant-numeric: tabular-nums;
+        line-height: 1.25;
+    }
+
     .o_uw_notices {
         display: flex;
         flex-wrap: wrap;
@@ -297,6 +319,7 @@
 }
 
 @media (max-width: 900px) {
+    .o_user_workbench .o_uw_metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .o_user_workbench .o_uw_blocks { grid-template-columns: minmax(0, 1fr); }
 }
 

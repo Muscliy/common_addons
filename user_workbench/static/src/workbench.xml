@@ -119,6 +119,17 @@
                     <div t-if="state.error" role="alert" class="alert alert-danger" t-esc="state.error"/>
                     <p t-if="!state.data and state.busy" role="status">正在加载工作台…</p>
                     <t t-if="state.data">
+                        <section t-if="state.data.metrics?.length" class="o_uw_metrics" aria-label="工作台统计">
+                            <button t-foreach="state.data.metrics" t-as="metric" t-key="metric.key" type="button"
+                                    class="o_cwc_dashboard_metric" t-att-data-metric="metric.key" t-att-disabled="state.busy"
+                                    t-on-click="() => this.showCard(metric.card, metric.filter)">
+                                <span class="o_uw_metric_title">
+                                    <i t-att-class="'fa ' + metric.icon" aria-hidden="true"/>
+                                    <t t-esc="metric.title"/>
+                                </span>
+                                <strong class="o_uw_metric_count" t-esc="metric.count"/>
+                            </button>
+                        </section>
                         <section t-if="state.data.notices.length" class="o_uw_notices" aria-label="需要处理">
                             <button t-foreach="state.data.notices" t-as="notice" t-key="notice.key" type="button"
                                     class="btn btn-secondary o_uw_notice" t-att-data-tone="notice.key"
