@@ -1,0 +1,132 @@
+<templates xml:space="preserve">
+    <t t-name="user_workbench.Rows">
+        <ul t-if="rows.length" class="o_uw_rows">
+            <li t-foreach="rows" t-as="row" t-key="row.key">
+                <button type="button" t-on-click="() => openRow(row.action)" class="o_uw_row">
+                    <span class="o_uw_row_text">
+                        <strong t-esc="row.title"/>
+                        <small t-if="row.description" t-esc="row.description"/>
+                    </span>
+                    <span t-if="row.label" class="o_uw_row_label" t-att-data-tone="row.tone" t-esc="row.label"/>
+                    <i class="fa fa-angle-right" aria-hidden="true"/>
+                </button>
+            </li>
+        </ul>
+        <p t-else="" class="o_uw_empty" t-esc="empty"/>
+    </t>
+
+    <t t-name="user_workbench.Details">
+        <Dialog title="state.card.title" size="'lg'">
+            <t t-call="user_workbench.Rows">
+                <t t-set="rows" t-value="state.card.rows"/>
+                <t t-set="empty" t-value="state.card.empty"/>
+                <t t-set="openRow" t-value="(action) => { props.close(); props.open(action); }"/>
+            </t>
+            <button t-if="state.card.action" type="button" class="btn btn-secondary mt-3"
+                    t-on-click="() => { props.close(); props.open(state.card.action); }" t-esc="state.card.actionLabel"/>
+            <t t-set-slot="footer">
+                <button t-if="state.card.previousOffset != null" type="button" class="btn btn-secondary"
+                        t-att-disabled="state.busy" t-on-click="() => this.page(state.card.previousOffset)">Previous</button>
+                <button t-if="state.card.nextOffset" type="button" class="btn btn-secondary"
+                        t-att-disabled="state.busy" t-on-click="() => this.page(state.card.nextOffset)">Next</button>
+                <button type="button" class="btn btn-secondary" t-on-click="props.close">Close</button>
+            </t>
+        </Dialog>
+    </t>
+
+    <t t-name="user_workbench.Home">
+        <main class="o_user_workbench">
+            <div class="o_uw_content">
+                <header class="o_uw_header">
+                    <h1>My Workbench</h1>
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-secondary" t-on-click="refresh" t-att-disabled="state.busy">
+                            <i class="fa fa-refresh me-1" aria-hidden="true"/> Refresh
+                        </button>
+                        <button t-if="state.data and !state.draft" type="button" class="btn btn-primary"
+                                t-on-click="edit" t-att-disabled="state.busy">
+                            <i class="fa fa-sliders me-1" aria-hidden="true"/> Edit workbench
+                        </button>
+                    </div>
+                </header>
+                <div t-if="state.error" role="alert" class="alert alert-danger" t-esc="state.error"/>
+                <p t-if="!state.data and state.busy" role="status">Loading workbench…</p>
+                <t t-if="state.data">
+                    <section t-if="state.data.notices.length" class="o_uw_notices" aria-label="Needs attention">
+                        <button t-foreach="state.data.notices" t-as="notice" t-key="notice.key" type="button"
+                                class="o_uw_notice" t-on-click="() => this.showCard(notice.card, notice.filter)">
+                            <i t-att-class="'fa ' + notice.icon" aria-hidden="true"/>
+                            <strong t-esc="notice.count"/>
+                            <span t-esc="notice.title"/>
+                        </button>
+                    </section>
+                    <section t-if="state.draft" class="o_uw_editor">
+                        <h2>Edit workbench</h2>
+                        <div class="o_uw_editgrid">
+                            <div>
+                                <h3>Available cards</h3>
+                                <label t-foreach="Object.entries(state.data.catalog)" t-as="entry"
+                                       t-key="entry[0]" class="o_uw_option">
+                                    <input type="checkbox" class="form-check-input"
+                                           t-att-checked="state.draft.includes(entry[0])"
+                                           t-on-change="() => this.toggleCard(entry[0])"/>
+                                    <span t-esc="entry[1].title"/>
+                                </label>
+                            </div>
+                            <div>
+                                <h3>Card order</h3>
+                                <ol class="o_uw_order">
+                                    <li t-foreach="state.draft" t-as="key" t-key="key" draggable="true"
+                                        t-on-dragstart="(ev) => this.startDrag(ev, key)"
+                                        t-on-dragend="() => state.dragged = null"
+                                        t-on-dragover.prevent="" t-on-drop.prevent="() => this.drop(key)">
+                                        <i class="fa fa-bars" aria-hidden="true"/>
+                                        <span t-esc="state.data.catalog[key].title"/>
+                                        <button type="button" class="btn btn-secondary btn-sm" aria-label="Move up"
+                                                t-att-disabled="key_first" t-on-click="() => this.move(key, -1)">↑</button>
+                                        <button type="button" class="btn btn-secondary btn-sm" aria-label="Move down"
+                                                t-att-disabled="key_last" t-on-click="() => this.move(key, 1)">↓</button>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div t-foreach="state.settings" t-as="setting" t-key="setting.key" class="o_uw_settings">
+                            <h3 t-esc="setting.title"/>
+                            <p t-if="!setting.choices.length" class="o_uw_empty" t-esc="setting.empty"/>
+                            <label t-foreach="setting.choices" t-as="choice" t-key="choice.id" class="o_uw_option">
+                                <input type="checkbox" class="form-check-input"
+                                       t-att-checked="state.options[setting.key].includes(choice.id)"
+                                       t-att-disabled="!state.options[setting.key].includes(choice.id) and state.options[setting.key].length >= setting.limit"
+                                       t-on-change="() => this.toggleOption(setting, choice.id)"/>
+                                <span t-esc="choice.title"/>
+                            </label>
+                        </div>
+                        <footer class="d-flex flex-wrap gap-2 mt-3">
+                            <button type="button" class="btn btn-primary" t-on-click="save" t-att-disabled="state.busy">Save changes</button>
+                            <button type="button" class="btn btn-secondary" t-on-click="cancel" t-att-disabled="state.busy">Cancel</button>
+                            <button type="button" class="btn btn-link" t-on-click="reset" t-att-disabled="state.busy">Restore defaults</button>
+                        </footer>
+                    </section>
+                    <div t-else="" class="o_uw_grid">
+                        <p t-if="!state.data.cards.length" class="o_uw_empty">Use Edit workbench to add cards to your homepage.</p>
+                        <section t-foreach="state.data.cards" t-as="card" t-key="card.key"
+                                 class="o_uw_card" t-att-data-card="card.key" t-att-class="{'o_uw_card_wide': card.wide}">
+                            <header>
+                                <h2><i t-att-class="'me-2 fa ' + card.icon" aria-hidden="true"/><t t-esc="card.title"/></h2>
+                                <button t-if="card.showMore" type="button" class="btn btn-link" t-on-click="() => this.showCard(card.key)">View all</button>
+                                <button t-elif="card.action" type="button" class="btn btn-link"
+                                        t-on-click="() => this.open(card.action)" t-esc="card.actionLabel"/>
+                            </header>
+                            <p t-if="card.summary" class="o_uw_summary" t-esc="card.summary"/>
+                            <t t-call="user_workbench.Rows">
+                                <t t-set="rows" t-value="card.rows"/>
+                                <t t-set="empty" t-value="card.empty"/>
+                                <t t-set="openRow" t-value="(action) => this.open(action)"/>
+                            </t>
+                        </section>
+                    </div>
+                </t>
+            </div>
+        </main>
+    </t>
+</templates>

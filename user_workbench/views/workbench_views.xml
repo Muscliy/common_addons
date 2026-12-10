@@ -1,0 +1,9 @@
+<odoo>
+    <record id="action_workbench" model="ir.actions.client">
+        <field name="name">My Workbench</field>
+        <field name="tag">user_workbench.home</field>
+        <field name="path">my-workbench</field>
+    </record>
+    <menuitem id="menu_workbench" name="My Workbench" action="action_workbench"
+              groups="base.group_user" sequence="-100"/>
+</odoo>

@@ -1,0 +1,114 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: user_workbench
+#. odoo-javascript
+#: model:ir.actions.client,name:user_workbench.action_workbench
+#: model:ir.ui.menu,name:user_workbench.menu_workbench
+#: code:addons/user_workbench/static/src/workbench.xml:0
+msgid "My Workbench"
+msgstr "我的工作台"
+
+#. module: user_workbench
+#. odoo-javascript
+#: code:addons/user_workbench/static/src/workbench.xml:0
+msgid "Refresh"
+msgstr "刷新"
+
+#. module: user_workbench
+#. odoo-javascript
+#: code:addons/user_workbench/static/src/workbench.xml:0
+msgid "Edit workbench"
+msgstr "编辑工作台"
+
+#. module: user_workbench
+#. odoo-javascript
+#: code:addons/user_workbench/static/src/workbench.xml:0
+msgid "Available cards"
+msgstr "可选卡片"
+
+#. module: user_workbench
+#. odoo-javascript
+#: code:addons/user_workbench/static/src/workbench.xml:0
+msgid "Card order"
+msgstr "卡片顺序"
+
+#. module: user_workbench
+#. odoo-javascript
+#: code:addons/user_workbench/static/src/workbench.xml:0
+msgid "Save changes"
+msgstr "保存更改"
+
+#. module: user_workbench
+#. odoo-javascript
+#: code:addons/user_workbench/static/src/workbench.xml:0
+msgid "Restore defaults"
+msgstr "恢复默认"
+
+#. module: user_workbench
+#. odoo-javascript
+#: code:addons/user_workbench/static/src/workbench.xml:0
+msgid "Cancel"
+msgstr "取消"
+
+#. module: user_workbench
+#. odoo-javascript
+#: code:addons/user_workbench/static/src/workbench.xml:0
+msgid "Close"
+msgstr "关闭"
+
+#. module: user_workbench
+#. odoo-javascript
+#: code:addons/user_workbench/static/src/workbench.xml:0
+msgid "View all"
+msgstr "查看全部"
+
+#. module: user_workbench
+#. odoo-javascript
+#: code:addons/user_workbench/static/src/workbench.xml:0
+msgid "Loading workbench…"
+msgstr "正在加载工作台…"
+
+#. module: user_workbench
+#. odoo-javascript
+#: code:addons/user_workbench/static/src/workbench.xml:0
+msgid "Use Edit workbench to add cards to your homepage."
+msgstr "点击「编辑工作台」添加卡片。"
+
+#. module: user_workbench
+#. odoo-javascript
+#: code:addons/user_workbench/static/src/workbench.xml:0
+msgid "Needs attention"
+msgstr "需要处理"
+
+#. module: user_workbench
+#. odoo-javascript
+#: code:addons/user_workbench/static/src/workbench.xml:0
+msgid "Move up"
+msgstr "上移"
+
+#. module: user_workbench
+#. odoo-javascript
+#: code:addons/user_workbench/static/src/workbench.xml:0
+msgid "Move down"
+msgstr "下移"
+
+#. module: user_workbench
+#. odoo-javascript
+#: code:addons/user_workbench/static/src/workbench.xml:0
+msgid "Previous"
+msgstr "上一页"
+
+#. module: user_workbench
+#. odoo-javascript
+#: code:addons/user_workbench/static/src/workbench.xml:0
+msgid "Next"
+msgstr "下一页"
+
+#. module: user_workbench
+#. odoo-javascript
+#: code:addons/user_workbench/static/src/workbench.js:95
+msgid "Unable to load the workbench. Try refreshing."
+msgstr "无法加载工作台，请刷新后重试。"

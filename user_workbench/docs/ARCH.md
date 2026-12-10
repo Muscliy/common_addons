@@ -1,0 +1,21 @@
+# Personal Workbench
+
+## Overview
+
+An OCB 19 client action for internal users. It provides a card catalog and personal layout without HR or industry dependencies. An installation can opt in to the default homepage through `_default_home()`. Odoo still resolves explicit actions in incoming links first.
+
+## Model Extensions & Schema
+
+`user.workbench` and the `ir.http` extension add no business tables. Layout options use `web.component.preference` under the `workbench` component scope and are isolated by user.
+
+## Business Logic & Data Flow
+
+The client loads the catalog, selected cards and fixed notices. Users can hide, add, reorder and restore cards. The backend validates card keys and options against the active provider. Card content and notices use the current request user. An existing default is used until the user saves a layout.
+
+## Integration & External APIs
+
+Modules extend `_card_definitions`, `_card_content`, `_notices`, and, if needed, `_open_row`, `_normalize_options`, or `_default_home`. A card supplies row keys, label text, a native Odoo action or a provider row key, and optional paging or selection controls. The actionable row callback must independently verify that the requested item belongs to the current user and still exists.
+
+## Gotchas & Constraints
+
+Card visibility only controls presentation. Providers must apply company, record and assignment restrictions to both counts and rows. Workbench uses the request transaction for preference writes and never copies source records.
