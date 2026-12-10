@@ -1,8 +1,9 @@
 <templates xml:space="preserve">
     <t t-name="user_workbench.Rows">
         <ul t-if="rows.length" class="o_uw_rows">
-            <li t-foreach="rows" t-as="row" t-key="row.key">
+            <li t-foreach="rows" t-as="row" t-key="row.key" t-att-class="{'o_uw_timeline_item': row.time}">
                 <button type="button" t-on-click="() => openRow(row.action)" class="o_uw_row">
+                    <span t-if="row.time" class="o_uw_time" t-esc="row.time"/>
                     <span class="o_uw_icon"><i t-att-class="'fa ' + icon" aria-hidden="true"/></span>
                     <span class="o_uw_row_text">
                         <strong t-esc="row.title"/>
@@ -147,7 +148,10 @@
                                 <header>
                                     <h2><i t-att-class="'fa ' + card.icon" aria-hidden="true"/><t t-esc="card.title"/></h2>
                                     <span class="o_uw_count" t-out="preview.length + (card.showMore or card.rows.length > preview.length ? '+' : '')"/>
-                                    <button t-if="preview.length or card.action or card.showMore" type="button"
+                                    <button t-if="card.headerAction" type="button" class="btn btn-link ms-auto"
+                                            t-att-disabled="state.busy" t-on-click="() => this.open(card.headerAction)"
+                                            t-esc="card.headerActionLabel"/>
+                                    <button t-elif="preview.length or card.action or card.showMore" type="button"
                                             class="btn btn-link ms-auto" t-att-disabled="state.busy"
                                             t-on-click="() => this.showCard(card.key)">查看全部</button>
                                 </header>
