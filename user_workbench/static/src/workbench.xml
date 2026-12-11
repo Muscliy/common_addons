@@ -1,0 +1,200 @@
+<templates xml:space="preserve">
+    <t t-name="user_workbench.Rows">
+        <ul t-if="rows.length" class="o_uw_rows">
+            <li t-foreach="rows" t-as="row" t-key="row.key" t-att-class="{'o_uw_timeline_item': row.time}">
+                <button type="button" t-on-click="() => openRow(row.action)" class="o_uw_row">
+                    <span t-if="row.time" class="o_uw_time" t-esc="row.time"/>
+                    <span class="o_uw_icon"><i t-att-class="'fa ' + icon" aria-hidden="true"/></span>
+                    <span class="o_uw_row_text">
+                        <strong t-esc="row.title"/>
+                        <small t-if="row.value == null and row.description" t-esc="row.description"/>
+                    </span>
+                    <span t-if="row.label" class="o_uw_row_label" t-att-data-tone="row.tone" t-esc="row.label"/>
+                    <span t-if="row.value != null" class="o_uw_metric">
+                        <span class="o_uw_metric_values">
+                            <strong t-esc="row.value"/>
+                            <small t-if="row.target != null">/ <t t-esc="row.target"/></small>
+                        </span>
+                        <progress t-if="row.percent != null" max="100" t-att-value="row.percent"
+                                  t-att-aria-label="row.title" />
+                    </span>
+                </button>
+            </li>
+        </ul>
+        <p t-else="" class="o_uw_empty" t-esc="empty"/>
+    </t>
+
+    <t t-name="user_workbench.Details">
+        <Dialog title="state.card.title" size="'lg'">
+            <t t-call="user_workbench.Rows">
+                <t t-set="rows" t-value="state.card.rows"/>
+                <t t-set="empty" t-value="state.card.empty"/>
+                <t t-set="icon" t-value="state.card.icon"/>
+                <t t-set="openRow" t-value="(action) => { props.close(); props.open(action); }"/>
+            </t>
+            <button t-if="state.card.action" type="button" class="btn btn-secondary mt-3"
+                    t-on-click="() => { props.close(); props.open(state.card.action); }" t-esc="state.card.actionLabel"/>
+            <t t-set-slot="footer">
+                <button t-if="state.card.previousOffset != null" type="button" class="btn btn-secondary"
+                        t-att-disabled="state.busy" t-on-click="() => this.page(state.card.previousOffset)">上一页</button>
+                <button t-if="state.card.nextOffset" type="button" class="btn btn-secondary"
+                        t-att-disabled="state.busy" t-on-click="() => this.page(state.card.nextOffset)">下一页</button>
+                <button type="button" class="btn btn-secondary" t-on-click="props.close">关闭</button>
+            </t>
+        </Dialog>
+    </t>
+
+    <t t-name="user_workbench.Editor">
+        <Dialog title="title" size="'lg'" contentClass="'o_uw_editor'">
+            <div t-if="state.error" role="alert" class="alert alert-danger" t-esc="state.error"/>
+            <div class="o_uw_editgrid">
+                <div>
+                    <h3>可选区块</h3>
+                    <label t-foreach="Object.entries(props.catalog)" t-as="entry"
+                           t-key="entry[0]" class="o_uw_option">
+                        <input type="checkbox" class="form-check-input"
+                               t-att-checked="state.draft.includes(entry[0])"
+                               t-att-disabled="state.busy"
+                               t-on-change="() => this.toggleCard(entry[0])"/>
+                        <span t-esc="entry[1].title"/>
+                    </label>
+                </div>
+                <div>
+                    <h3>区块顺序</h3>
+                    <ol class="o_uw_order">
+                        <li t-foreach="state.draft" t-as="key" t-key="key" t-att-draggable="state.busy ? 'false' : 'true'"
+                            t-on-dragstart="(ev) => this.startDrag(ev, key)"
+                            t-on-dragend="() => state.dragged = null"
+                            t-on-dragover.prevent="" t-on-drop.prevent="() => this.drop(key)">
+                            <i class="fa fa-bars" aria-hidden="true"/>
+                            <span t-esc="props.catalog[key].title"/>
+                            <button type="button" class="btn btn-secondary btn-sm" aria-label="上移"
+                                    t-att-disabled="state.busy or key_first" t-on-click="() => this.move(key, -1)">↑</button>
+                            <button type="button" class="btn btn-secondary btn-sm" aria-label="下移"
+                                    t-att-disabled="state.busy or key_last" t-on-click="() => this.move(key, 1)">↓</button>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+            <div t-foreach="props.settings" t-as="setting" t-key="setting.key" class="o_uw_settings">
+                <h3 t-esc="setting.title"/>
+                <p t-if="!setting.choices.length" class="o_uw_empty" t-esc="setting.empty"/>
+                <label t-foreach="setting.choices" t-as="choice" t-key="choice.id" class="o_uw_option">
+                    <input type="checkbox" class="form-check-input"
+                           t-att-checked="state.options[setting.key].includes(choice.id)"
+                           t-att-disabled="state.busy or !state.options[setting.key].includes(choice.id) and state.options[setting.key].length >= setting.limit"
+                           t-on-change="() => this.toggleOption(setting, choice.id)"/>
+                    <span t-esc="choice.title"/>
+                </label>
+            </div>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-primary" t-on-click="save" t-att-disabled="state.busy">保存更改</button>
+                <button type="button" class="btn btn-secondary" t-on-click="props.close" t-att-disabled="state.busy">取消</button>
+                <button type="button" class="btn btn-link" t-on-click="reset" t-att-disabled="state.busy">恢复默认</button>
+            </t>
+        </Dialog>
+    </t>
+
+    <t t-name="user_workbench.Apps">
+        <Dialog title="title" size="'lg'" footer="false">
+            <div class="o_uw_shortcuts">
+                <button t-foreach="props.apps" t-as="app" t-key="app.id" type="button" class="btn btn-secondary"
+                        t-on-click="() => { props.close(); props.open(app); }" t-esc="app.name"/>
+            </div>
+        </Dialog>
+    </t>
+
+    <t t-name="user_workbench.Home">
+        <div class="o_action o_user_workbench o_cwc_dashboard">
+            <Layout display="{ controlPanel: {} }" className="'o_uw_scroll'">
+                <t t-set-slot="control-panel-navigation-additional">
+                    <button type="button" class="btn btn-secondary" t-on-click="refresh" t-att-disabled="state.busy">
+                        <i class="fa fa-refresh me-1" aria-hidden="true"/> 刷新
+                    </button>
+                    <button t-if="state.data" type="button" class="btn btn-primary"
+                            t-on-click="edit" t-att-disabled="state.busy">
+                        <i class="fa fa-sliders me-1" aria-hidden="true"/> 编辑布局
+                    </button>
+                </t>
+                <div class="o_uw_content">
+                    <div t-if="state.error" role="alert" class="alert alert-danger" t-esc="state.error"/>
+                    <p t-if="!state.data and state.busy" role="status">正在加载工作台…</p>
+                    <t t-if="state.data">
+                        <section t-if="state.data.metrics?.length" class="o_uw_metrics" aria-label="工作台统计">
+                            <button t-foreach="state.data.metrics" t-as="metric" t-key="metric.key" type="button"
+                                    class="o_cwc_dashboard_metric" t-att-data-metric="metric.key" t-att-disabled="state.busy"
+                                    t-on-click="() => this.showCard(metric.card, metric.filter)">
+                                <span class="o_uw_metric_title">
+                                    <i t-att-class="'fa ' + metric.icon" aria-hidden="true"/>
+                                    <t t-esc="metric.title"/>
+                                </span>
+                                <strong class="o_uw_metric_count" t-esc="metric.count"/>
+                            </button>
+                        </section>
+                        <section t-if="state.data.notices.length" class="o_uw_notices" aria-label="需要处理">
+                            <button t-foreach="state.data.notices" t-as="notice" t-key="notice.key" type="button"
+                                    class="btn btn-secondary o_uw_notice" t-att-data-tone="notice.key"
+                                    t-att-disabled="state.busy" t-on-click="() => this.showCard(notice.card, notice.filter)">
+                                <i t-att-class="'fa ' + notice.icon" aria-hidden="true"/>
+                                <span t-esc="notice.title"/>
+                                <strong t-esc="notice.count"/>
+                            </button>
+                        </section>
+                        <p t-if="!state.data.cards.length" class="o_uw_empty">点击「编辑布局」添加区块。</p>
+                        <div class="o_uw_blocks">
+                            <section t-foreach="state.data.cards" t-as="card" t-key="card.key"
+                                     class="o_uw_block" t-att-data-card="card.key">
+                                <t t-set="preview" t-value="this.previewRows(card)"/>
+                                <header>
+                                    <h2><i t-att-class="'fa ' + card.icon" aria-hidden="true"/><t t-esc="card.title"/></h2>
+                                    <span class="o_uw_count" t-out="preview.length + (card.showMore or card.rows.length > preview.length ? '+' : '')"/>
+                                    <button t-if="card.headerAction" type="button" class="btn btn-link ms-auto"
+                                            t-att-disabled="state.busy" t-on-click="() => this.open(card.headerAction)"
+                                            t-esc="card.headerActionLabel"/>
+                                    <button t-elif="preview.length or card.action or card.showMore" type="button"
+                                            class="btn btn-link ms-auto" t-att-disabled="state.busy"
+                                            t-on-click="() => this.showCard(card.key)">查看全部</button>
+                                </header>
+                                <p t-if="card.summary" class="o_uw_summary" t-esc="card.summary"/>
+                                <div t-if="preview.length and card.columns" class="o_uw_columns">
+                                    <span t-esc="card.columns[0]"/>
+                                    <span t-esc="card.columns[1]"/>
+                                </div>
+                                <t t-call="user_workbench.Rows">
+                                    <t t-set="rows" t-value="preview"/>
+                                    <t t-set="empty" t-value="card.empty"/>
+                                    <t t-set="icon" t-value="card.icon"/>
+                                    <t t-set="openRow" t-value="(action) => this.open(action)"/>
+                                </t>
+                            </section>
+                            <section class="o_uw_block o_uw_favorites">
+                                <header>
+                                    <h2><i class="fa fa-star-o" aria-hidden="true"/>我的常用</h2>
+                                    <div class="d-flex ms-auto">
+                                        <button type="button" class="btn btn-link" t-on-click="edit" t-att-disabled="state.busy">添加</button>
+                                        <button type="button" class="btn btn-link" t-on-click="edit" t-att-disabled="state.busy">管理</button>
+                                    </div>
+                                </header>
+                                <div class="o_uw_shortcuts">
+                                    <button t-foreach="shortcuts" t-as="card" t-key="card.key" type="button"
+                                            class="btn btn-secondary" t-on-click="() => this.open(card.action)">
+                                        <span class="o_uw_icon"><i t-att-class="'fa ' + card.icon" aria-hidden="true"/></span>
+                                        <t t-esc="card.title"/>
+                                    </button>
+                                    <button type="button" class="btn btn-secondary" t-on-click="showApps">
+                                        <span class="o_uw_icon"><i class="fa fa-th" aria-hidden="true"/></span>全部应用
+                                    </button>
+                                    <button t-if="settingsApp" type="button" class="btn btn-secondary"
+                                            t-on-click="() => this.menu.selectMenu(this.settingsApp)">
+                                        <span class="o_uw_icon"><i class="fa fa-cog" aria-hidden="true"/></span>
+                                        设置
+                                    </button>
+                                </div>
+                            </section>
+                        </div>
+                    </t>
+                </div>
+            </Layout>
+        </div>
+    </t>
+</templates>
