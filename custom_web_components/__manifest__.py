@@ -1,7 +1,7 @@
 {
     'name': '公共 Web 组件',
     'summary': '可持续扩展的 Web/UI 组件及本地 Component Playground',
-    'version': '19.0.1.6.0',
+    'version': '19.0.1.7.0',
     'category': 'Hidden/Tools',
     'license': 'LGPL-3',
     'depends': ['web'],
@@ -35,6 +35,15 @@
             'custom_web_components/static/src/component_catalog/*.xml',
             'custom_web_components/static/src/component_catalog/*.scss',
             'custom_web_components/static/src/company_switch/*.js',
+        ],
+        'web.assets_web': [
+            ('before', 'web/static/src/main.js',
+             'custom_web_components/static/src/number_formatting/number_formatting.js'),
+            ('before', 'web/static/src/main.js',
+             'custom_web_components/static/src/number_formatting/register.js'),
+        ],
+        'web.assets_unit_tests_setup': [
+            'custom_web_components/static/src/number_formatting/number_formatting.js',
         ],
         'web.assets_unit_tests': [
             'custom_web_components/static/src/company_switch/*.js',

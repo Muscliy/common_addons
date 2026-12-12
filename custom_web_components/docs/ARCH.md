@@ -37,6 +37,8 @@
 
 ## 3. Business Logic & Data Flow
 
+- 后台 Web 客户端为标准浮点、倍数浮点和金额字段默认隐藏小数尾零。表单和列表单元格沿用原生字段组件，看板和列表汇总等使用原生格式化注册表。字段视图可用 `hide_trailing_zeros` 显式控制，默认尊重格式化入口接收到的最少显示位数。配置只影响界面显示，存储、计算及舍入精度沿用原有规则。前台、PDF、导出和直接调用格式化函数的自定义看板沿用各自的格式化规则。
+
 1. 初始化仅安装 web 也自动安装模块；Docker scripts/deploy.sh init 列表显式包含模块。已有库需一次 -i。
 2. 通过 Odoo patch 扩展原生 ListRenderer 及 extension 模式扩展 web.ListRenderer 模板，保留业务专用 Controller/Renderer/SearchModel 和标准 registry。Renderer 从 env.config.viewId/viewType 构造顶层 list 作用域；明细根据 nestedKeyOptionalFieldsData 和祖先 Renderer 的 componentListPath 构造 list_nested/model/父视图/x2many:字段路径，通过 useSubEnv 传递关系路径。原有 list/model/viewId/default 配置保持兼容。
 3. Renderer onWillStart 调用 preference service load；加载失败保持默认渲染并提示，禁用持久化入口，避免覆盖未知保存配置。
