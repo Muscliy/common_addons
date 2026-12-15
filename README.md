@@ -21,6 +21,7 @@ git submodule update --init --recursive
 
 | 模块 | 职责 |
 | --- | --- |
+| [`custom_purchase_stock_supplier_reference`](custom_purchase_stock_supplier_reference/docs/ARCH.md) | 19 原生采购、收货供应商料号展示与来源单号搜索 |
 | `showroom_backend_theme` | 后台主题、品牌和应用管理入口限制 |
 | `custom_branding` | 中国地址解析、默认国家及中文本地化 |
 | [`custom_translate_zh`](custom_translate_zh/docs/ARCH.md) | 按已安装的业务模块补充简体中文界面翻译 |

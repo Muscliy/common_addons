@@ -1,0 +1,53 @@
+<odoo>
+    <record id="purchase_order_form_supplier_reference" model="ir.ui.view">
+        <field name="name">purchase.order.form.supplier.reference</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']/list//field[@name='product_id']" position="after">
+                <field name="abt_supplier_product_code" readonly="1" optional="show"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/kanban" position="inside">
+                <field name="abt_supplier_product_code"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/kanban/templates//field[@name='product_id']" position="after">
+                <div class="col-12" t-if="record.abt_supplier_product_code.raw_value">
+                    供应商料号：<field name="abt_supplier_product_code"/>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/form//field[@name='product_id']" position="after">
+                <field name="abt_supplier_product_code" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="purchase_order_line_supplier_reference" model="ir.ui.view">
+        <field name="name">purchase.order.line.supplier.reference</field>
+        <field name="model">purchase.order.line</field>
+        <field name="inherit_id" ref="purchase.purchase_order_line_tree"/>
+        <field name="arch" type="xml">
+            <field name="product_id" position="after">
+                <field name="abt_supplier_product_code" optional="show"/>
+            </field>
+        </field>
+    </record>
+    <record id="purchase_rfq_search_reference" model="ir.ui.view">
+        <field name="name">purchase.rfq.search.origin.reference</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.view_purchase_order_filter"/>
+        <field name="arch" type="xml">
+            <field name="name" position="attributes">
+                <attribute name="filter_domain">['|', '|', '|', ('name', 'ilike', self), ('origin', 'ilike', self), ('partner_ref', 'ilike', self), ('partner_id', 'child_of', self)]</attribute>
+            </field>
+        </field>
+    </record>
+    <record id="purchase_order_search_reference" model="ir.ui.view">
+        <field name="name">purchase.order.search.origin.reference</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_view_search"/>
+        <field name="arch" type="xml">
+            <field name="name" position="attributes">
+                <attribute name="filter_domain">['|', '|', '|', ('name', 'ilike', self), ('origin', 'ilike', self), ('partner_ref', 'ilike', self), ('partner_id', 'child_of', self)]</attribute>
+            </field>
+        </field>
+    </record>
+</odoo>
