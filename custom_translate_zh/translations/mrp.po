@@ -1,0 +1,47 @@
+#
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: mrp
+#: model:ir.model.fields.selection,name:mrp.selection__mrp_routing_workcenter__cost_mode__actual
+msgid "Actual time"
+msgstr "实际工时"
+
+#. module: mrp
+#: model:ir.model.fields.selection,name:mrp.selection__mrp_routing_workcenter__time_mode__auto
+msgid "Computed"
+msgstr "根据历史工单计算"
+
+#. module: mrp
+#: model:ir.model.fields,field_description:mrp.field_mrp_routing_workcenter__cost_mode
+msgid "Cost based on"
+msgstr "成本计算依据"
+
+#. module: mrp
+#: model:ir.model.fields.selection,name:mrp.selection__mrp_routing_workcenter__cost_mode__estimated
+msgid "Theorical time"
+msgstr "理论工时"
+
+#. module: mrp
+#: model:ir.model.fields,help:mrp.field_mrp_routing_workcenter__cost_mode
+msgid ""
+"Determines the way Odoo calculates the cost of the operation:\n"
+"- Based on Actual time: the cost will be calculated based on tracked time and real employee costs.\n"
+"- Based on Estimated time: the cost will be calculated based on estimated time and costs."
+msgstr ""
+"用于设置作业成本的计算方式：\n"
+"- 实际工时：按记录的工时和实际员工成本计算。\n"
+"- 理论工时：按预计工时和成本计算。"
+
+#. module: mrp
+#: model_terms:ir.ui.view,arch_db:mrp.mrp_routing_workcenter_form_view
+msgid ""
+"<span invisible=\"time_mode == 'auto' and workorder_count != 0\">minutes</span>\n"
+"                                    <span invisible=\"time_mode == 'manual'\"> / last </span>"
+msgstr ""
+"<span invisible=\"time_mode == 'auto' and workorder_count != 0\">分钟</span>\n"
+"                                    <span invisible=\"time_mode == 'manual'\"> / 最近 </span>"

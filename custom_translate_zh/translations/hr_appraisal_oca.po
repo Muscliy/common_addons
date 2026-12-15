@@ -1,0 +1,1127 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* hr_appraisal_oca
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: hr_appraisal_oca
+#: model:mail.template,body_html:hr_appraisal_oca.mail_template_appraisal_confirmation
+msgid ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"                <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"                    An appraisal of <t t-out=\"object.employee_id.name or 'employee'\"/> has been confirmed.<br/>\n"
+"                    <br/><br/>\n"
+"                    Please schedule an appraisal date together.\n"
+"                    <br/><br/>\n"
+"                    <t t-if=\"ctx.get('recipient_users')\">\n"
+"                    <p style=\"margin: 16px 0px 16px 0px; text-align: center;\">\n"
+"                        <t t-set=\"link\" t-value=\"'/mail/view?model=hr.appraisal&amp;res_id=%s' % object.id\"/>\n"
+"                        <a style=\"background-color:#875A7B; padding: 8px 16px 8px 16px; text-decoration: none; color: #fff; border-radius: 5px;\" t-att-href=\"link\">View Appraisal</a>\n"
+"                    </p>\n"
+"                </t>\n"
+"                </p>\n"
+"            </div>\n"
+"        "
+msgstr ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"                <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"                    员工 <t t-out=\"object.employee_id.name or 'employee'\"/> 的绩效考核已确认。<br/>\n"
+"                    <br/><br/>\n"
+"                    请共同商定考核日期。\n"
+"                    <br/><br/>\n"
+"                    <t t-if=\"ctx.get('recipient_users')\">\n"
+"                    <p style=\"margin: 16px 0px 16px 0px; text-align: center;\">\n"
+"                        <t t-set=\"link\" t-value=\"'/mail/view?model=hr.appraisal&amp;res_id=%s' % object.id\"/>\n"
+"                        <a style=\"background-color:#875A7B; padding: 8px 16px 8px 16px; text-decoration: none; color: #fff; border-radius: 5px;\" t-att-href=\"link\">查看绩效考核</a>\n"
+"                    </p>\n"
+"                </t>\n"
+"                </p>\n"
+"            </div>\n"
+"        "
+
+#. module: hr_appraisal_oca
+#: model:mail.template,body_html:hr_appraisal_oca.mail_template_appraisal_request_from_employee
+msgid ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"                <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"                    Dear\n"
+"                    <t t-foreach=\"object.manager_ids\" t-as=\"manager\">\n"
+"                    <t t-if=\"manager.work_email\">\n"
+"                            <t t-out=\"manager.name or ''\"/>,\n"
+"                        </t>\n"
+"                </t>\n"
+"                    <br/>\n"
+"                    <t t-out=\"user.name or ''\"/> wishes an appraisal.<br/>\n"
+"                    <br/>\n"
+"                    <t t-if=\"ctx.get('user_body')\">\n"
+"                    <div style=\"margin: 16px 0px 16px 0px; padding: 8px 16px 8px 16px; background-color: #F1F1F1;\">\n"
+"                        <t t-out=\"ctx.get('user_body')\"/>\n"
+"                    </div>\n"
+"                </t>\n"
+"                    <t t-if=\"ctx.get('recipient_users')\">\n"
+"                    <p style=\"margin: 16px 0px 16px 0px; padding: 8px 16px 8px 16px; text-align: center;\">\n"
+"                        <t t-set=\"link\" t-value=\"'/mail/view?model=hr.appraisal&amp;res_id=%s' % object.id\"/>\n"
+"                        <a style=\"margin: auto; background-color:#875A7B; padding: 8px 16px 8px 16px; text-decoration: none; color: #fff; border-radius: 5px;\" t-att-href=\"link\">View Appraisal</a>\n"
+"                    </p>\n"
+"                </t>\n"
+"                </p>\n"
+"            </div>\n"
+"        "
+msgstr ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"                <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"                    您好\n"
+"                    <t t-foreach=\"object.manager_ids\" t-as=\"manager\">\n"
+"                    <t t-if=\"manager.work_email\">\n"
+"                            <t t-out=\"manager.name or ''\"/>,\n"
+"                        </t>\n"
+"                </t>\n"
+"                    <br/>\n"
+"                    <t t-out=\"user.name or ''\"/> 申请开展绩效考核。<br/>\n"
+"                    <br/>\n"
+"                    <t t-if=\"ctx.get('user_body')\">\n"
+"                    <div style=\"margin: 16px 0px 16px 0px; padding: 8px 16px 8px 16px; background-color: #F1F1F1;\">\n"
+"                        <t t-out=\"ctx.get('user_body')\"/>\n"
+"                    </div>\n"
+"                </t>\n"
+"                    <t t-if=\"ctx.get('recipient_users')\">\n"
+"                    <p style=\"margin: 16px 0px 16px 0px; padding: 8px 16px 8px 16px; text-align: center;\">\n"
+"                        <t t-set=\"link\" t-value=\"'/mail/view?model=hr.appraisal&amp;res_id=%s' % object.id\"/>\n"
+"                        <a style=\"margin: auto; background-color:#875A7B; padding: 8px 16px 8px 16px; text-decoration: none; color: #fff; border-radius: 5px;\" t-att-href=\"link\">查看绩效考核</a>\n"
+"                    </p>\n"
+"                </t>\n"
+"                </p>\n"
+"            </div>\n"
+"        "
+
+#. module: hr_appraisal_oca
+#: model:mail.template,body_html:hr_appraisal_oca.mail_template_appraisal_request
+msgid ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"                <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"                    Dear\n"
+"                    <t t-if=\"object.employee_id.work_email\">\n"
+"                        <t t-out=\"object.employee_id.name or ''\"/>,\n"
+"                    </t>\n"
+"                    <t t-foreach=\"object.manager_ids\" t-as=\"manager\">\n"
+"                    <t t-if=\"user.id not in object.manager_user_ids.ids\">\n"
+"                            <t t-out=\"manager.name or ''\"/>,\n"
+"                        </t>\n"
+"                </t>\n"
+"                    <br/>\n"
+"                        An appraisal has been requested by <t t-out=\"user.name or ''\"/>.<br/>\n"
+"                    <br/>\n"
+"                    <t t-if=\"ctx.get('user_body')\">\n"
+"                    <div style=\"margin: 16px 0px 16px 0px; padding: 8px 16px 8px 16px; background-color: #F1F1F1;\">\n"
+"                        <t t-out=\"ctx.get('user_body')\"/>\n"
+"                    </div>\n"
+"                </t>\n"
+"                    <t t-if=\"ctx.get('recipient_users')\">\n"
+"                    <p style=\"margin: 16px 0px 16px 0px; padding: 8px 16px 8px 16px; text-align: center;\">\n"
+"                        <t t-set=\"link\" t-value=\"'/mail/view?model=hr.appraisal&amp;res_id=%s' % object.id\"/>\n"
+"                        <a style=\"margin: auto; background-color:#875A7B; padding: 8px 16px 8px 16px; text-decoration: none; color: #fff; border-radius: 5px;\" t-att-href=\"link\">View Appraisal</a>\n"
+"                    </p>\n"
+"                </t>\n"
+"                    <br/>\n"
+"                </p>\n"
+"            </div>\n"
+"        "
+msgstr ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"                <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"                    您好\n"
+"                    <t t-if=\"object.employee_id.work_email\">\n"
+"                        <t t-out=\"object.employee_id.name or ''\"/>,\n"
+"                    </t>\n"
+"                    <t t-foreach=\"object.manager_ids\" t-as=\"manager\">\n"
+"                    <t t-if=\"user.id not in object.manager_user_ids.ids\">\n"
+"                            <t t-out=\"manager.name or ''\"/>,\n"
+"                        </t>\n"
+"                </t>\n"
+"                    <br/>\n"
+"                        绩效考核申请人：<t t-out=\"user.name or ''\"/>.<br/>\n"
+"                    <br/>\n"
+"                    <t t-if=\"ctx.get('user_body')\">\n"
+"                    <div style=\"margin: 16px 0px 16px 0px; padding: 8px 16px 8px 16px; background-color: #F1F1F1;\">\n"
+"                        <t t-out=\"ctx.get('user_body')\"/>\n"
+"                    </div>\n"
+"                </t>\n"
+"                    <t t-if=\"ctx.get('recipient_users')\">\n"
+"                    <p style=\"margin: 16px 0px 16px 0px; padding: 8px 16px 8px 16px; text-align: center;\">\n"
+"                        <t t-set=\"link\" t-value=\"'/mail/view?model=hr.appraisal&amp;res_id=%s' % object.id\"/>\n"
+"                        <a style=\"margin: auto; background-color:#875A7B; padding: 8px 16px 8px 16px; text-decoration: none; color: #fff; border-radius: 5px;\" t-att-href=\"link\">查看绩效考核</a>\n"
+"                    </p>\n"
+"                </t>\n"
+"                    <br/>\n"
+"                </p>\n"
+"            </div>\n"
+"        "
+
+#. module: hr_appraisal_oca
+#: model:mail.template,body_html:hr_appraisal_oca.mail_template_appraisal_completed
+msgid ""
+"<div>\n"
+"                The appraisal's status has been set to <strong style=\"box-sizing:border-box;font-weight:bold;\">Done</strong> by <t t-out=\"user.name or ''\"/>.<br/>\n"
+"                <br/>\n"
+"                <t t-if=\"ctx.get('recipient_users')\">\n"
+"                <p style=\"box-sizing:border-box;margin-top:24px;margin-bottom:16px\">\n"
+"                    <t t-set=\"link\" t-value=\"'/mail/view?model=hr.appraisal&amp;res_id=%s' % object.id\"/>\n"
+"                    <a style=\"box-sizing:border-box;text-decoration:none;color:#7c7bad;background-color:#875A7B;padding:10px; color:#fff; border-radius:5px;\" t-att-href=\"link\">View Employee Appraisal</a>\n"
+"                </p>\n"
+"            </t>\n"
+"            </div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"                考核状态已更新为 <strong style=\"box-sizing:border-box;font-weight:bold;\">已完成</strong>，操作人：<t t-out=\"user.name or ''\"/>.<br/>\n"
+"                <br/>\n"
+"                <t t-if=\"ctx.get('recipient_users')\">\n"
+"                <p style=\"box-sizing:border-box;margin-top:24px;margin-bottom:16px\">\n"
+"                    <t t-set=\"link\" t-value=\"'/mail/view?model=hr.appraisal&amp;res_id=%s' % object.id\"/>\n"
+"                    <a style=\"box-sizing:border-box;text-decoration:none;color:#7c7bad;background-color:#875A7B;padding:10px; color:#fff; border-radius:5px;\" t-att-href=\"link\">查看员工绩效考核</a>\n"
+"                </p>\n"
+"            </t>\n"
+"            </div>\n"
+"        "
+
+#. module: hr_appraisal_oca
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.view_employee_form
+msgid ""
+"<span class=\"o_stat_text\" invisible=\"last_appraisal_state == '3_done'\">\n"
+"                            Ongoing\n"
+"                        </span>\n"
+"                        <span class=\"o_stat_text\" invisible=\"last_appraisal_state != '3_done'\">\n"
+"                            Latest\n"
+"                        </span>\n"
+"                        <span class=\"o_stat_text\">\n"
+"                            Appraisal\n"
+"                        </span>"
+msgstr ""
+"<span class=\"o_stat_text\" invisible=\"last_appraisal_state == '3_done'\">\n"
+"                            进行中\n"
+"                        </span>\n"
+"                        <span class=\"o_stat_text\" invisible=\"last_appraisal_state != '3_done'\">\n"
+"                            最近一次\n"
+"                        </span>\n"
+"                        <span class=\"o_stat_text\">\n"
+"                            绩效考核\n"
+"                        </span>"
+
+#. module: hr_appraisal_oca
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_form_view
+msgid "<span class=\"o_stat_text\">Appraisals</span>"
+msgstr "<span class=\"o_stat_text\">绩效考核</span>"
+
+#. module: hr_appraisal_oca
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_form_view
+msgid ""
+"<span class=\"text-end\" invisible=\"employee_feedback_published\">Not Visible to Manager </span>\n"
+"                                                <span class=\"text-end\" invisible=\"not employee_feedback_published or state == '1_new'\">Visible to Manager </span>\n"
+"                                                <span class=\"text-end\" invisible=\"not employee_feedback_published or state != '1_new'\">Visible &amp; Editable by Manager </span>"
+msgstr ""
+"<span class=\"text-end\" invisible=\"employee_feedback_published\">对主管不可见 </span>\n"
+"                                                <span class=\"text-end\" invisible=\"not employee_feedback_published or state == '1_new'\">对主管可见 </span>\n"
+"                                                <span class=\"text-end\" invisible=\"not employee_feedback_published or state != '1_new'\">主管可查看和编辑 </span>"
+
+#. module: hr_appraisal_oca
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_form_view
+msgid ""
+"<span class=\"text-end\" invisible=\"manager_feedback_published or not can_see_manager_publish\">Not Visible to Employee </span>\n"
+"                                                <span class=\"text-end\" invisible=\"not manager_feedback_published or not can_see_manager_publish\">Visible to Employee </span>"
+msgstr ""
+"<span class=\"text-end\" invisible=\"manager_feedback_published or not can_see_manager_publish\">对员工不可见 </span>\n"
+"                                                <span class=\"text-end\" invisible=\"not manager_feedback_published or not can_see_manager_publish\">对员工可见 </span>"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__message_needaction
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_wizard__message_needaction
+msgid "Action Needed"
+msgstr "待处理"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__active
+msgid "Active"
+msgstr "有效"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__activity_ids
+msgid "Activities"
+msgstr "活动"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "活动异常标识"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__activity_state
+msgid "Activity State"
+msgstr "活动状态"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "活动类型图标"
+
+#. module: hr_appraisal_oca
+#: model_terms:ir.actions.act_window,help:hr_appraisal_oca.hr_appraisal_tag_action_form
+msgid "Add a new tag"
+msgstr "添加标签"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_employee__allowed_user_ids
+msgid "Allowed Users"
+msgstr "允许访问的用户"
+
+#. module: hr_appraisal_oca
+#: model:ir.actions.act_window,name:hr_appraisal_oca.hr_appraisal_wizard_action
+msgid "Appraisal Confirmation"
+msgstr "考核确认"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__employee_appraisal_count
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_employee__appraisal_count
+msgid "Appraisal Count"
+msgstr "考核次数"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__date_close
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_search_view
+msgid "Appraisal Date"
+msgstr "考核日期"
+
+#. module: hr_appraisal_oca
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.res_config_settings_view_form
+msgid "Appraisal Feedback Templates"
+msgstr "考核反馈模板"
+
+#. module: hr_appraisal_oca
+#: model:ir.actions.act_window,name:hr_appraisal_oca.hr_appraisal_request_wizard_action
+msgid "Appraisal Request Confirmation"
+msgstr "考核申请确认"
+
+#. module: hr_appraisal_oca
+#: model:mail.template,subject:hr_appraisal_oca.mail_template_appraisal_request
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_request_wizard_view
+msgid "Appraisal Requested"
+msgstr "已申请考核"
+
+#. module: hr_appraisal_oca
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.res_config_settings_view_form
+msgid "Appraisal Settings"
+msgstr "考核设置"
+
+#. module: hr_appraisal_oca
+#: model:ir.model,name:hr_appraisal_oca.model_hr_appraisal_tag
+#: model:ir.ui.menu,name:hr_appraisal_oca.menuitem_appraisal_tag
+msgid "Appraisal Tags"
+msgstr "考核标签"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__appraisal_template_id
+msgid "Appraisal Template"
+msgstr "考核模板"
+
+#. module: hr_appraisal_oca
+#: model:ir.actions.act_window,name:hr_appraisal_oca.hr_appraisal_template_action_form
+#: model:ir.ui.menu,name:hr_appraisal_oca.menuitem_appraisal_template
+msgid "Appraisal Templates"
+msgstr "考核模板"
+
+#. module: hr_appraisal_oca
+#: model:ir.actions.act_window,name:hr_appraisal_oca.hr_appraisal_action_form
+#: model:ir.module.category,name:hr_appraisal_oca.module_category_hr_appraisal
+#: model:ir.ui.menu,name:hr_appraisal_oca.menu_hr_appraisal
+#: model:ir.ui.menu,name:hr_appraisal_oca.menu_hr_appraisal_root
+#: model:mail.activity.type,summary:hr_appraisal_oca.mail_act_hr_appraisal_cfr
+msgid "Appraisals"
+msgstr "绩效考核"
+
+#. module: hr_appraisal_oca
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_form_view
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_search_view
+msgid "Archived"
+msgstr "已归档"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__message_attachment_count
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_wizard__message_attachment_count
+msgid "Attachment Count"
+msgstr "附件数量"
+
+#. module: hr_appraisal_oca
+#: model:ir.model,name:hr_appraisal_oca.model_hr_employee_base
+msgid "Basic Employee"
+msgstr "员工基本信息"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_request_wizard__body_has_template_value
+msgid "Body content is the same as the template"
+msgstr "正文与模板内容相同"
+
+#. module: hr_appraisal_oca
+#: model:mail.activity.type,name:hr_appraisal_oca.mail_act_hr_appraisal_cfr
+msgid "CFR"
+msgstr "CFR"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_request_wizard__can_edit_body
+msgid "Can Edit Body"
+msgstr "可编辑正文"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_employee__can_open_last_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_employee_base__can_open_last_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_employee_public__can_open_last_appraisal
+msgid "Can Open Last Appraisal"
+msgstr "可打开最近考核"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__can_see_employee_publish
+msgid "Can See Employee Publish"
+msgstr "可查看员工发布状态"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__can_see_manager_publish
+msgid "Can See Manager Publish"
+msgstr "可查看主管发布状态"
+
+#. module: hr_appraisal_oca
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_request_wizard_view
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_wizard_form_view
+msgid "Cancel"
+msgstr "取消"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,help:hr_appraisal_oca.field_hr_appraisal__date_close
+msgid "Closing date of the current appraisal"
+msgstr "本次考核的截止日期"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_tag__color
+msgid "Color"
+msgstr "颜色"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__color
+msgid "Color Index"
+msgstr "颜色索引"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__company_id
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_template__company_id
+msgid "Company"
+msgstr "公司"
+
+#. module: hr_appraisal_oca
+#: model:ir.model,name:hr_appraisal_oca.model_res_config_settings
+msgid "Config Settings"
+msgstr "配置设置"
+
+#. module: hr_appraisal_oca
+#: model:ir.ui.menu,name:hr_appraisal_oca.menu_hr_appraisal_configuration
+msgid "Configuration"
+msgstr "配置"
+
+#. module: hr_appraisal_oca
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_form_view
+msgid "Confirm"
+msgstr "确认"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields.selection,name:hr_appraisal_oca.selection__hr_appraisal__state__2_pending
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_search_view
+msgid "Confirmed"
+msgstr "已确认"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_request_wizard__body
+msgid "Contents"
+msgstr "内容"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__created_by
+msgid "Created By"
+msgstr "创建人"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__create_uid
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_request_wizard__create_uid
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_tag__create_uid
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_template__create_uid
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_wizard__create_uid
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_send_email_with_template__create_uid
+msgid "Created by"
+msgstr "创建人"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__create_date
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_request_wizard__create_date
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_tag__create_date
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_template__create_date
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_wizard__create_date
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_send_email_with_template__create_date
+msgid "Created on"
+msgstr "创建时间"
+
+#. module: hr_appraisal_oca
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_search_view
+msgid "Creation Date"
+msgstr "创建日期"
+
+#. module: hr_appraisal_oca
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_kanban_view
+msgid "Date:"
+msgstr "日期："
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_res_config_settings__appraisal_default_template_id
+msgid "Default Appraisal Template"
+msgstr "默认考核模板"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,help:hr_appraisal_oca.field_res_config_settings__appraisal_default_template_id
+msgid "Default template used for appraisals"
+msgstr "考核默认使用的模板"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__department_id
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_search_view
+msgid "Department"
+msgstr "部门"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_template__description
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_template_form_view
+msgid "Description"
+msgstr "说明"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__display_name
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_request_wizard__display_name
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_tag__display_name
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_template__display_name
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_wizard__display_name
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_send_email_with_template__display_name
+msgid "Display Name"
+msgstr "显示名称"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields.selection,name:hr_appraisal_oca.selection__hr_appraisal__state__3_done
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_search_view
+msgid "Done"
+msgstr "已完成"
+
+#. module: hr_appraisal_oca
+#: model:ir.model,name:hr_appraisal_oca.model_hr_employee
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__employee_id
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_search_view
+msgid "Employee"
+msgstr "员工"
+
+#. module: hr_appraisal_oca
+#: model:ir.model,name:hr_appraisal_oca.model_hr_appraisal
+msgid "Employee Appraisal"
+msgstr "员工绩效考核"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__employee_domain_ids
+msgid "Employee Domain"
+msgstr "员工筛选条件"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__employee_feedback
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_template__appraisal_employee_feedback_template
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_template_form_view
+msgid "Employee Feedback"
+msgstr "员工自评"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__employee_feedback_published
+msgid "Employee Feedback Published"
+msgstr "员工自评已发布"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__employee_user_id
+msgid "Employee User"
+msgstr "员工用户"
+
+#. module: hr_appraisal_oca
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_form_view
+msgid "Employee feedback..."
+msgstr "填写员工自评……"
+
+#. module: hr_appraisal_oca
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_form_view
+msgid "Employee's Feedback"
+msgstr "员工自评"
+
+#. module: hr_appraisal_oca
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_form_view
+msgid "Employee's Name"
+msgstr "员工姓名"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__message_follower_ids
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_wizard__message_follower_ids
+msgid "Followers"
+msgstr "关注者"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__message_partner_ids
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_wizard__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "关注者（联系人）"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,help:hr_appraisal_oca.field_hr_appraisal__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Font Awesome 图标，例如 fa-tasks"
+
+#. module: hr_appraisal_oca
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_search_view
+msgid "Group By"
+msgstr "分组依据"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_wizard__res_model
+msgid "HR Appraisal"
+msgstr "绩效考核"
+
+#. module: hr_appraisal_oca
+#: model:ir.model,name:hr_appraisal_oca.model_hr_appraisal_template
+msgid "HR Appraisal Templates"
+msgstr "绩效考核模板"
+
+#. module: hr_appraisal_oca
+#: model:res.groups,name:hr_appraisal_oca.group_appraisal_hr_officer
+msgid "HR Officer"
+msgstr "人事负责人"
+
+#. module: hr_appraisal_oca
+#: model:mail.template,name:hr_appraisal_oca.mail_template_appraisal_completed
+msgid "HR: Appraisal Completed"
+msgstr "人事：考核已完成"
+
+#. module: hr_appraisal_oca
+#: model:mail.template,name:hr_appraisal_oca.mail_template_appraisal_confirmation
+msgid "HR: Appraisal Confirmation"
+msgstr "人事：考核确认"
+
+#. module: hr_appraisal_oca
+#: model:mail.template,name:hr_appraisal_oca.mail_template_appraisal_request_from_employee
+msgid "HR: Employee Appraisal Request"
+msgstr "人事：员工考核申请"
+
+#. module: hr_appraisal_oca
+#: model:mail.template,name:hr_appraisal_oca.mail_template_appraisal_request
+msgid "HR: Manager appraisal request"
+msgstr "人事：主管考核申请"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__has_message
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_wizard__has_message
+msgid "Has Message"
+msgstr "有消息"
+
+#. module: hr_appraisal_oca
+#: model:ir.module.category,description:hr_appraisal_oca.module_category_hr_appraisal
+msgid "Helps to evaluate employees..."
+msgstr "用于评估员工绩效……"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__id
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_request_wizard__id
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_tag__id
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_template__id
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_wizard__id
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_send_email_with_template__id
+msgid "ID"
+msgstr "ID"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__activity_exception_icon
+msgid "Icon"
+msgstr "图标"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,help:hr_appraisal_oca.field_hr_appraisal__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "用于标识异常活动的图标。"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,help:hr_appraisal_oca.field_hr_appraisal__message_needaction
+#: model:ir.model.fields,help:hr_appraisal_oca.field_hr_appraisal_wizard__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "勾选表示有新消息需要处理。"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,help:hr_appraisal_oca.field_hr_appraisal__message_has_error
+#: model:ir.model.fields,help:hr_appraisal_oca.field_hr_appraisal_wizard__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "勾选表示部分消息发送失败。"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,help:hr_appraisal_oca.field_hr_appraisal__visibility
+msgid ""
+"If set to 'Visible to managers', the appraisal is only visible to managers "
+"and HR officers."
+msgstr "设为“仅主管可见”时，只有主管和人事负责人可以查看该考核。"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_template__is_default
+msgid "Is Default"
+msgstr "是否默认"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_request_wizard__is_mail_template_editor
+msgid "Is Editor"
+msgstr "是否可编辑"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__message_is_follower
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_wizard__message_is_follower
+msgid "Is Follower"
+msgstr "是否关注者"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__is_manager
+msgid "Is Manager"
+msgstr "是否主管"
+
+#. module: hr_appraisal_oca
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_search_view
+msgid "Job"
+msgstr "工作岗位"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__job_id
+msgid "Job Position"
+msgstr "工作岗位"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_request_wizard__lang
+msgid "Language"
+msgstr "语言"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_employee__last_appraisal_id
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_employee_base__last_appraisal_id
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_employee_public__last_appraisal_id
+msgid "Last Appraisal"
+msgstr "最近考核"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__write_uid
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_request_wizard__write_uid
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_tag__write_uid
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_template__write_uid
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_wizard__write_uid
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_send_email_with_template__write_uid
+msgid "Last Updated by"
+msgstr "最后修改人"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__write_date
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_request_wizard__write_date
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_tag__write_date
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_template__write_date
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_wizard__write_date
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_send_email_with_template__write_date
+msgid "Last Updated on"
+msgstr "最后修改时间"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_request_wizard__template_id
+msgid "Mail Template"
+msgstr "邮件模板"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__manager_ids
+msgid "Manager"
+msgstr "主管"
+
+#. module: hr_appraisal_oca
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_form_view
+msgid "Manager Assessment will show here"
+msgstr "主管评价将在此显示"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__manager_feedback
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_template__appraisal_manager_feedback_template
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_template_form_view
+msgid "Manager Feedback"
+msgstr "主管评价"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__manager_feedback_published
+msgid "Manager Feedback Published"
+msgstr "主管评价已发布"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__manager_user_ids
+msgid "Manager Users"
+msgstr "主管用户"
+
+#. module: hr_appraisal_oca
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_form_view
+msgid "Manager feedback..."
+msgstr "填写主管评价……"
+
+#. module: hr_appraisal_oca
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_form_view
+msgid "Manager's Feedback"
+msgstr "主管评价"
+
+#. module: hr_appraisal_oca
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_form_view
+msgid "Mark as Done"
+msgstr "标记为完成"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__message_has_error
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_wizard__message_has_error
+msgid "Message Delivery error"
+msgstr "消息发送错误"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__message_ids
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_wizard__message_ids
+msgid "Messages"
+msgstr "消息"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "我的活动截止日期"
+
+#. module: hr_appraisal_oca
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_search_view
+msgid "My Appraisals"
+msgstr "我的考核"
+
+#. module: hr_appraisal_oca
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_tree_view
+msgid "Name"
+msgstr "名称"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "下次活动截止日期"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__activity_summary
+msgid "Next Activity Summary"
+msgstr "下次活动摘要"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__activity_type_id
+msgid "Next Activity Type"
+msgstr "下次活动类型"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__message_needaction_counter
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_wizard__message_needaction_counter
+msgid "Number of Actions"
+msgstr "待处理数量"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__message_has_error_counter
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_wizard__message_has_error_counter
+msgid "Number of errors"
+msgstr "错误数量"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,help:hr_appraisal_oca.field_hr_appraisal__message_needaction_counter
+#: model:ir.model.fields,help:hr_appraisal_oca.field_hr_appraisal_wizard__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "需要处理的消息数量"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,help:hr_appraisal_oca.field_hr_appraisal__message_has_error_counter
+#: model:ir.model.fields,help:hr_appraisal_oca.field_hr_appraisal_wizard__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "发送失败的消息数量"
+
+#. module: hr_appraisal_oca
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_wizard_form_view
+msgid "Ok"
+msgstr "确定"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_employee__ongoing_appraisal_count
+msgid "Ongoing Appraisal Count"
+msgstr "进行中的考核次数"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,help:hr_appraisal_oca.field_hr_appraisal_request_wizard__lang
+msgid ""
+"Optional translation language (ISO code) to select when sending out an "
+"email. If not set, the english version will be used. This should usually be "
+"a placeholder expression that provides the appropriate language, e.g. {{ "
+"object.partner_id.lang }}."
+msgstr ""
+"发送邮件时可选的翻译语言（ISO 代码）。未设置时使用英文。通常应填写返回所需语言的占位表达式，例如 {{ object.partner_id.lang"
+" }}。"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__note
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_form_view
+msgid "Private Note"
+msgstr "内部备注"
+
+#. module: hr_appraisal_oca
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_form_view
+msgid "Private note (only accessible to people set as managers)"
+msgstr "内部备注（仅指定的主管可见）"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_request_wizard__recipient_ids
+msgid "Recipients"
+msgstr "收件人"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_request_wizard__recipient_users
+msgid "Recipients Users"
+msgstr "收件用户"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_request_wizard__render_model
+msgid "Rendering Model"
+msgstr "渲染模型"
+
+#. module: hr_appraisal_oca
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_form_view
+msgid "Reopen"
+msgstr "重新打开"
+
+#. module: hr_appraisal_oca
+#: model:ir.model,name:hr_appraisal_oca.model_hr_appraisal_request_wizard
+msgid "Request an Appraisal"
+msgstr "申请考核"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_wizard__res_id
+msgid "Resource ID"
+msgstr "资源 ID"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__activity_user_id
+msgid "Responsible User"
+msgstr "负责人"
+
+#. module: hr_appraisal_oca
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_form_view
+msgid "Self Assessment will show here"
+msgstr "员工自评将在此显示"
+
+#. module: hr_appraisal_oca
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_request_wizard_view
+msgid "Send"
+msgstr "发送"
+
+#. module: hr_appraisal_oca
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_form_view
+msgid "Send by email"
+msgstr "通过邮件发送"
+
+#. module: hr_appraisal_oca
+#: model:ir.model,name:hr_appraisal_oca.model_send_email_with_template
+msgid "Sending Email with Template"
+msgstr "使用模板发送邮件"
+
+#. module: hr_appraisal_oca
+#: model:mail.template,description:hr_appraisal_oca.mail_template_appraisal_completed
+msgid ""
+"Sent automatically to both employee and manager when appraisal is completed"
+msgstr "考核完成时自动发送给员工和主管"
+
+#. module: hr_appraisal_oca
+#: model:mail.template,description:hr_appraisal_oca.mail_template_appraisal_confirmation
+msgid ""
+"Sent automatically to both employee and manager when appraisal is confirmed"
+msgstr "考核确认时自动发送给员工和主管"
+
+#. module: hr_appraisal_oca
+#: model:mail.template,description:hr_appraisal_oca.mail_template_appraisal_request
+msgid ""
+"Sent manually to the employee by the manager who wants to do an appraisal"
+msgstr "由希望开展考核的主管手动发送给员工"
+
+#. module: hr_appraisal_oca
+#: model:mail.template,description:hr_appraisal_oca.mail_template_appraisal_request_from_employee
+msgid "Sent manually to the manager by the employee who wants an appraisal"
+msgstr "由希望接受考核的员工手动发送给主管"
+
+#. module: hr_appraisal_oca
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.res_config_settings_view_form
+msgid "Set default appraisal template"
+msgstr "设置默认考核模板"
+
+#. module: hr_appraisal_oca
+#: model:ir.actions.act_window,name:hr_appraisal_oca.action_hr_appraisal_config_settings
+#: model:ir.ui.menu,name:hr_appraisal_oca.settings_menu_hr_appraisal_oca
+msgid "Settings"
+msgstr "设置"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__state
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_employee__last_appraisal_state
+msgid "Status"
+msgstr "状态"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,help:hr_appraisal_oca.field_hr_appraisal__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"根据活动确定状态\n"
+"逾期：截止日期已过\n"
+"今天：活动日期为今天\n"
+"已计划：未来的活动。"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_request_wizard__subject
+msgid "Subject"
+msgstr "主题"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_tag__name
+msgid "Tag Name"
+msgstr "标签名称"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.constraint,message:hr_appraisal_oca.constraint_hr_appraisal_tag_name_uniq
+msgid "Tag name already exists !"
+msgstr "标签名称已存在！"
+
+#. module: hr_appraisal_oca
+#: model:ir.actions.act_window,name:hr_appraisal_oca.hr_appraisal_tag_action_form
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__tag_ids
+msgid "Tags"
+msgstr "标签"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,help:hr_appraisal_oca.field_hr_appraisal__note
+msgid "The content of this note is not visible by the Employee."
+msgstr "此备注内容对员工不可见。"
+
+#. module: hr_appraisal_oca
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_wizard_form_view
+msgid ""
+"The employee's feedback will be published without their consent. Do you really want to publish it?\n"
+"                    This action will be logger in the chatter."
+msgstr ""
+"即使未经员工同意，也将发布其自评内容。确定要发布吗？\n"
+"                    此操作将记录在消息区中。"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields.selection,name:hr_appraisal_oca.selection__hr_appraisal__state__1_new
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_search_view
+msgid "To Confirm"
+msgstr "待确认"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,help:hr_appraisal_oca.field_hr_appraisal__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "此记录上异常活动的类型。"
+
+#. module: hr_appraisal_oca
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_template_form_view
+msgid ""
+"Use this area to write the content that will be displayed for the Employee."
+"                                         You can use a lot of options with "
+"the html editor, accessible by pressing / on the keyboard."
+msgstr "在此填写展示给员工的内容。按键盘上的 / 可使用 HTML 编辑器的丰富格式选项。"
+
+#. module: hr_appraisal_oca
+#: model:res.groups,name:hr_appraisal_oca.group_appraisal_user
+msgid "User"
+msgstr "用户"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_request_wizard__user_body
+msgid "User Contents"
+msgstr "用户内容"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__visibility
+msgid "Visibility"
+msgstr "可见范围"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields.selection,name:hr_appraisal_oca.selection__hr_appraisal__visibility__all
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_template_form_view
+msgid "Visible to all"
+msgstr "员工及主管可见"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields.selection,name:hr_appraisal_oca.selection__hr_appraisal__visibility__manager
+msgid "Visible to managers"
+msgstr "仅主管可见"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal__website_message_ids
+#: model:ir.model.fields,field_description:hr_appraisal_oca.field_hr_appraisal_wizard__website_message_ids
+msgid "Website Messages"
+msgstr "网站消息"
+
+#. module: hr_appraisal_oca
+#: model:ir.model.fields,help:hr_appraisal_oca.field_hr_appraisal__website_message_ids
+#: model:ir.model.fields,help:hr_appraisal_oca.field_hr_appraisal_wizard__website_message_ids
+msgid "Website communication history"
+msgstr "网站沟通记录"
+
+#. module: hr_appraisal_oca
+#: model:ir.model,name:hr_appraisal_oca.model_hr_appraisal_wizard
+msgid "Wizard for feedback visibility confirmation to manager"
+msgstr "向主管公开自评的确认向导"
+
+#. module: hr_appraisal_oca
+#: model:mail.template,subject:hr_appraisal_oca.mail_template_appraisal_completed
+msgid "Your Appraisal has been completed"
+msgstr "您的绩效考核已完成"
+
+#. module: hr_appraisal_oca
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_template_form_view
+msgid "e.g. Annual Appraisal"
+msgstr "例如：年度绩效考核"
+
+#. module: hr_appraisal_oca
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_tag_form_view
+msgid "e.g. Remediation, Team, Improvement plan, Career change, ..."
+msgstr "例如：改进、团队、提升计划、职业发展……"
+
+#. module: hr_appraisal_oca
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_kanban_view
+msgid "oe_kanban_text_red"
+msgstr "oe_kanban_text_red"
+
+#. module: hr_appraisal_oca
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_oca.hr_appraisal_form_view
+msgid "once published"
+msgstr "发布后"
+
+#. module: hr_appraisal_oca
+#: model:mail.template,subject:hr_appraisal_oca.mail_template_appraisal_request_from_employee
+msgid "{{ user.name or ''}} requests an Appraisal"
+msgstr "{{ user.name or ''}} 申请绩效考核"
+
+#. module: hr_appraisal_oca
+#: model:mail.template,subject:hr_appraisal_oca.mail_template_appraisal_confirmation
+msgid "{{object.employee_id.name}}: Appraisal Confirmed"
+msgstr "{{object.employee_id.name}}：绩效考核已确认"

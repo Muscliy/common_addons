@@ -23,6 +23,7 @@ git submodule update --init --recursive
 | --- | --- |
 | `showroom_backend_theme` | 后台主题、品牌和应用管理入口限制 |
 | `custom_branding` | 中国地址解析、默认国家及中文本地化 |
+| [`custom_translate_zh`](custom_translate_zh/docs/ARCH.md) | 按已安装的业务模块补充简体中文界面翻译 |
 | `custom_web_components` | 公共 UI 组件及列表布局偏好 |
 | `custom_web_echarts` | 按需加载的 ECharts 图表组件 |
 | `workflow_core` | 可视化工作流模板、版本发布、顺序/条件/并行执行、人工待办及监控 |
