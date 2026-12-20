@@ -910,6 +910,11 @@ $showroom-danger: #c43d3d;
         border-color: $showroom-border;
     }
 
+    .o-mail-Form-chatter.o-aside {
+        flex-grow: 0;
+        width: calc(380px + var(--Chatter-asideExtraWidth));
+    }
+
     .oe_title h1,
     .oe_title .h1 {
         color: $showroom-text;
