@@ -1,0 +1,23 @@
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.common.oss</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='general_settings']" position="inside">
+                <block title="Alibaba Cloud OSS" name="common_oss" groups="base.group_system">
+                    <setting string="Private object storage" help="Leave all storage fields empty to use deployment environment settings.">
+                        <div class="content-group">
+                            <div class="row mt-2"><label for="common_oss_bucket" class="col-lg-3"/><field name="common_oss_bucket"/></div>
+                            <div class="row mt-2"><label for="common_oss_region" class="col-lg-3"/><field name="common_oss_region" placeholder="cn-hangzhou"/></div>
+                            <div class="row mt-2"><label for="common_oss_namespace" class="col-lg-3"/><field name="common_oss_namespace"/></div>
+                            <div class="row mt-2"><label for="common_oss_endpoint" class="col-lg-3"/><field name="common_oss_endpoint" placeholder="https://oss-cn-hangzhou.aliyuncs.com"/></div>
+                            <div class="row mt-2"><label for="common_oss_credentials_available" class="col-lg-3"/><field name="common_oss_credentials_available" readonly="1"/></div>
+                            <div class="text-muted mt-2">Set OSS_ACCESS_KEY_ID and OSS_ACCESS_KEY_SECRET in the Odoo process environment and restart Odoo. This status only checks whether both variables are set.</div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -22,6 +22,7 @@ git submodule update --init --recursive
 | 模块 | 职责 |
 | --- | --- |
 | [`custom_purchase_stock_supplier_reference`](custom_purchase_stock_supplier_reference/docs/ARCH.md) | 19 原生采购、收货供应商料号展示与来源单号搜索 |
+| [`common_oss`](common_oss/docs/ARCH.md) | 阿里云 OSS 私有对象存储配置、V4 签名与文件读取封装 |
 | `showroom_backend_theme` | 后台主题、品牌和应用管理入口限制 |
 | `custom_branding` | 中国地址解析、默认国家及中文本地化 |
 | [`custom_translate_zh`](custom_translate_zh/docs/ARCH.md) | 按已安装的业务模块补充简体中文界面翻译 |
@@ -32,3 +33,5 @@ git submodule update --init --recursive
 | `workflow_tier_validation` | 可选 OCA 分级审批节点、候选人快照、审批意见与安全隔离 |
 
 主题、本地化、公共 UI 和图表四个既有模块从主项目 `custom_addons/` 迁入，保留原有技术名称、模型、XML ID、资源 URL 和表名。主项目仍按原模块名称声明依赖；不要同时保留两份同名模块源码。`workflow_core` 是在本仓库新建的通用模块。
+
+`common_oss` 的阿里云 Python SDK 版本见模块内 `requirements.txt`；部署时需在 Odoo 运行环境安装该依赖。
