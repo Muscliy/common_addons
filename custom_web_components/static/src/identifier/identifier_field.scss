@@ -1,0 +1,33 @@
+.o_field_cwc_identifier {
+    width: 100%;
+
+    .o_cwc_identifier {
+        display: inline-flex;
+        align-items: center;
+        gap: .5rem;
+        max-width: 100%;
+        width: 100%;
+
+        > span:first-child, > input { min-width: 0; overflow-wrap: anywhere; }
+        > input { flex: 1; }
+    }
+
+    .o_cwc_identifier_actions {
+        display: inline-flex;
+        flex-shrink: 0;
+        gap: .5rem;
+        margin-inline-start: auto;
+        opacity: 0;
+        pointer-events: none;
+
+        button { min-width: 24px; min-height: 24px; }
+    }
+
+    .o_cwc_identifier:hover, .o_cwc_identifier:focus-within {
+        .o_cwc_identifier_actions { opacity: 1; pointer-events: auto; }
+    }
+
+    @media (hover: none) {
+        .o_cwc_identifier_actions { opacity: 1; pointer-events: auto; }
+    }
+}

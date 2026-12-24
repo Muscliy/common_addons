@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="custom_web_components.IdentifierField">
+        <span class="o_cwc_identifier" t-att-tabindex="props.readonly &amp;&amp; hasValue ? 0 : undefined">
+            <t t-call="web.CharField"/>
+            <span t-if="hasValue" class="o_cwc_identifier_actions">
+                <button type="button" class="btn btn-link p-0 o_cwc_identifier_copy"
+                        title="复制内部编码" aria-label="复制内部编码" t-on-click.stop.prevent="copy">
+                    <i class="fa fa-copy" aria-hidden="true"/>
+                </button>
+                <button t-if="props.record.resId" type="button"
+                        class="btn btn-link p-0 o_cwc_identifier_open"
+                        title="打开档案" aria-label="打开档案" t-on-click.stop.prevent="open">
+                    <i class="fa fa-external-link" aria-hidden="true"/>
+                </button>
+            </span>
+        </span>
+    </t>
+</templates>
