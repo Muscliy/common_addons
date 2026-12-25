@@ -3,6 +3,7 @@ import { _t } from "@web/core/l10n/translation";
 import { useService } from "@web/core/utils/hooks";
 import { patch } from "@web/core/utils/patch";
 import { listPreferenceScope } from "./preference_scope";
+import { identifierLayoutConfig } from "@custom_web_components/identifier/identifier_layout";
 import { ListRenderer } from "@web/views/list/list_renderer";
 import {
     frozenFirst,
@@ -78,8 +79,16 @@ patch(ListRenderer.prototype, {
         );
     },
 
+    get identityLayoutConfig() {
+        return identifierLayoutConfig(
+            this.allColumns.filter((column) => !this.evalColumnInvisible(column.column_invisible)),
+            this.layout.config,
+        );
+    },
+
     get orderedLayoutColumns() {
-        return frozenFirst(orderedColumns(this.allColumns, this.layout.config), this.layout.config);
+        const config = this.identityLayoutConfig;
+        return frozenFirst(orderedColumns(this.allColumns, config), config);
     },
 
     get settingsColumns() {
@@ -124,7 +133,7 @@ patch(ListRenderer.prototype, {
     get columnVisibility() {
         return columnVisibility(
             this.allColumns.filter((column) => !this.evalColumnInvisible(column.column_invisible)),
-            this.layout.config,
+            this.identityLayoutConfig,
         );
     },
 
@@ -132,12 +141,16 @@ patch(ListRenderer.prototype, {
         const { available, visible, minimum } = this.columnVisibility;
         return (
             this.canPersonalize &&
+            column.widget !== "cwc_identifier" &&
             available.has(column.name) &&
             (!visible.has(column.name) || visible.size > minimum)
         );
     },
 
     columnVisibilityTitle(column) {
+        if (column.widget === "cwc_identifier") {
+            return "内部编码固定展示";
+        }
         if (!this.columnVisibility.available.has(column.name)) {
             return "此列由系统控制";
         }
@@ -171,7 +184,7 @@ patch(ListRenderer.prototype, {
     isColumnFrozen(column) {
         return (
             movableNames(this.allColumns).has(column.name) &&
-            this.layout.config[column.name]?.frozen === true
+            this.identityLayoutConfig[column.name]?.frozen === true
         );
     },
 
@@ -182,7 +195,7 @@ patch(ListRenderer.prototype, {
     },
 
     canMoveColumn(column) {
-        return this.canPersonalize && movableNames(this.allColumns).has(column.name);
+        return this.canPersonalize && column.widget !== "cwc_identifier" && movableNames(this.allColumns).has(column.name);
     },
 
     onColumnDragStart(event, column) {

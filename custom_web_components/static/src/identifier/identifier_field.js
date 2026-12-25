@@ -5,6 +5,11 @@ import { useService } from "@web/core/utils/hooks";
 import { CharField, charField } from "@web/views/fields/char/char_field";
 
 export class IdentifierField extends CharField {
+    static props = {
+        ...CharField.props,
+        targetField: { type: String, optional: true },
+        targetForm: { type: String, optional: true },
+    };
     static template = "custom_web_components.IdentifierField";
 
     setup() {
@@ -30,21 +35,49 @@ export class IdentifierField extends CharField {
         }
     }
 
+    get destination() {
+        const { record, targetField } = this.props;
+        if (targetField) {
+            const related = record.data[targetField];
+            return {
+                model: record.fields[targetField].relation,
+                id: related?.id,
+            };
+        }
+        return { model: record.resModel, id: record.resId };
+    }
+
+    get canOpen() {
+        return this.hasValue && Boolean(this.destination.id);
+    }
+
     async open() {
         const { record } = this.props;
+        const destination = this.destination;
+        if (!destination.id) {
+            return;
+        }
         const current = await this.action.currentAction;
-        const form = current?.res_model === record.resModel
+        const form = current?.res_model === destination.model
             ? current.views?.find(([, type]) => type === "form")
             : undefined;
         return this.action.doAction({
             type: "ir.actions.act_window",
-            res_model: record.resModel,
-            res_id: record.resId,
+            res_model: destination.model,
+            res_id: destination.id,
             views: [form || [false, "form"]],
-            context: record.context,
+            context: { ...record.context, ...(this.props.targetForm ? { form_view_ref: this.props.targetForm } : {}) },
             target: "current",
         });
     }
 }
 
-registry.category("fields").add("cwc_identifier", { ...charField, component: IdentifierField });
+registry.category("fields").add("cwc_identifier", {
+    ...charField,
+    component: IdentifierField,
+    extractProps: (fieldInfo) => ({
+        ...charField.extractProps(fieldInfo),
+        targetField: fieldInfo.options.target_field,
+        targetForm: fieldInfo.options.target_form,
+    }),
+});

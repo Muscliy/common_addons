@@ -8,8 +8,14 @@
         max-width: 100%;
         width: 100%;
 
-        > span:first-child, > input { min-width: 0; overflow-wrap: anywhere; }
+        > a, > span:first-child, > input { min-width: 0; overflow-wrap: anywhere; }
         > input { flex: 1; }
+    }
+
+    .o_cwc_identifier_link {
+        color: $o-main-link-color;
+        cursor: pointer;
+        &:hover { text-decoration: underline; }
     }
 
     .o_cwc_identifier_actions {

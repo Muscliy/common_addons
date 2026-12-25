@@ -1,7 +1,7 @@
 {
     'name': '公共 Web 组件',
     'summary': '可持续扩展的 Web/UI 组件及本地 Component Playground',
-    'version': '19.0.1.8.0',
+    'version': '19.0.1.8.1',
     'category': 'Hidden/Tools',
     'license': 'LGPL-3',
     'depends': ['web'],
