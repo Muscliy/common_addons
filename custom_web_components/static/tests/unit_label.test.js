@@ -1,9 +1,13 @@
-import { describe, expect, test } from "@odoo/hoot";
+import { before, describe, expect, test } from "@odoo/hoot";
 import { queryOne } from "@odoo/hoot-dom";
 import { mountWithCleanup } from "@web/../tests/web_test_helpers";
 import { Component, xml } from "@odoo/owl";
 
 describe.current.tags("cwc");
+
+before(() => {
+    odoo.loader.modules.get("@mail/../tests/mail_test_helpers")?.defineMailModels();
+});
 
 class UnitLabelRow extends Component {
     static props = {};

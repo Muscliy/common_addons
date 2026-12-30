@@ -1,11 +1,15 @@
 import { Component, useState, xml } from "@odoo/owl";
-import { describe, expect, test } from "@odoo/hoot";
+import { before, describe, expect, test } from "@odoo/hoot";
 import { queryOne } from "@odoo/hoot-dom";
 import { animationFrame } from "@odoo/hoot-mock";
 import { contains, mountWithCleanup } from "@web/../tests/web_test_helpers";
 import { BusinessObject, BusinessObjectVisual } from "@custom_web_components/business_object/business_object";
 
 describe.current.tags("cwc", "business-object");
+
+before(() => {
+    odoo.loader.modules.get("@mail/../tests/mail_test_helpers")?.defineMailModels();
+});
 
 test("unknown objects use a safe default artwork and retain readable identity", async () => {
     await mountWithCleanup(BusinessObject, {

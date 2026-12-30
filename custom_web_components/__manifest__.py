@@ -4,7 +4,7 @@
     'version': '19.0.1.8.1',
     'category': 'Hidden/Tools',
     'license': 'LGPL-3',
-    'depends': ['web'],
+    'depends': ['web', 'mail'],
     'data': [
         'security/ir.model.access.csv',
         'security/preference_rules.xml',
@@ -12,6 +12,7 @@
     ],
     'assets': {
         'web.assets_backend': [
+            'custom_web_components/static/src/chatter/*',
             'custom_web_components/static/src/identifier/*.js',
             'custom_web_components/static/src/identifier/*.xml',
             'custom_web_components/static/src/identifier/*.scss',

@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test } from "@odoo/hoot";
+import { before, beforeEach, describe, expect, test } from "@odoo/hoot";
 import {
     contains,
     mountWithCleanup,
@@ -11,6 +11,10 @@ import { user } from "@web/core/user";
 import { SwitchCompanyMenu } from "@web/webclient/switch_company_menu/switch_company_menu";
 
 describe.current.tags("cwc", "company_switch");
+
+before(() => {
+    odoo.loader.modules.get("@mail/../tests/mail_test_helpers")?.defineMailModels();
+});
 
 const clickConfirm = () => contains(".o_switch_company_menu_buttons button:first").click();
 const openCompanyMenu = () => contains(".dropdown-toggle").click();

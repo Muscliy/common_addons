@@ -1,4 +1,4 @@
-import { describe, expect, test } from "@odoo/hoot";
+import { before, describe, expect, test } from "@odoo/hoot";
 import { animationFrame } from "@odoo/hoot-mock";
 import { mockService, mountWithCleanup } from "@web/../tests/web_test_helpers";
 import {
@@ -8,6 +8,10 @@ import {
 } from "@custom_web_components/theme_palette/theme_palette";
 
 describe.current.tags("cwc");
+
+before(() => {
+    odoo.loader.modules.get("@mail/../tests/mail_test_helpers")?.defineMailModels();
+});
 
 test("theme catalog covers every supported color family with unique tokens", () => {
     const tokens = THEME_COLOR_GROUPS.flatMap((group) => group.tokens);

@@ -1,10 +1,14 @@
 import { Component, useRef, xml } from "@odoo/owl";
-import { describe, expect, test } from "@odoo/hoot";
+import { before, describe, expect, test } from "@odoo/hoot";
 import { animationFrame } from "@odoo/hoot-mock";
 import { mountWithCleanup } from "@web/../tests/web_test_helpers";
 import { usePreferenceWidths } from "@custom_web_components/list_view/column_widths";
 
 describe.current.tags("cwc");
+
+before(() => {
+    odoo.loader.modules.get("@mail/../tests/mail_test_helpers")?.defineMailModels();
+});
 
 // ResumeListRenderer renders a timeline instead of one cell per model field.
 class TimelineList extends Component {

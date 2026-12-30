@@ -1,9 +1,13 @@
-import { describe, expect, test } from "@odoo/hoot";
+import { before, describe, expect, test } from "@odoo/hoot";
 import { queryOne } from "@odoo/hoot-dom";
 import { mountWithCleanup } from "@web/../tests/web_test_helpers";
 import { IndicatorProgress } from "@custom_web_components/indicator_progress/indicator_progress";
 
 describe.current.tags("cwc");
+
+before(() => {
+    odoo.loader.modules.get("@mail/../tests/mail_test_helpers")?.defineMailModels();
+});
 
 test("scales actual and target without capping overachievement", async () => {
     await mountWithCleanup(IndicatorProgress, {

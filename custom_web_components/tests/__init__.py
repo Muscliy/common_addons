@@ -1,2 +1,6 @@
-from . import test_browser, test_playground, test_preference
-from . import test_business_object_browser
+from . import (
+    test_browser,
+    test_business_object_browser,
+    test_playground,
+    test_preference,
+)

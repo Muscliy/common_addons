@@ -1,4 +1,4 @@
-import { describe, expect, test } from "@odoo/hoot";
+import { before, describe, expect, test } from "@odoo/hoot";
 import { animationFrame } from "@odoo/hoot-mock";
 import { registry } from "@web/core/registry";
 import { ListController } from "@web/views/list/list_controller";
@@ -31,7 +31,16 @@ class Parent extends models.Model {
     other_ids = fields.One2many({ relation: Line._name });
     _records = [{ id: 1, name: "Parent", line_ids: [1], other_ids: [1] }];
 }
-defineModels([Line, Parent, webModels.ResUsers, webModels.ResPartner, webModels.ResCompany]);
+
+before(() => {
+    const mailTestHelpers = odoo.loader.modules.get("@mail/../tests/mail_test_helpers");
+    if (mailTestHelpers) {
+        mailTestHelpers.defineMailModels();
+    } else {
+        defineModels([webModels.ResUsers, webModels.ResPartner, webModels.ResCompany]);
+    }
+});
+defineModels([Line, Parent]);
 
 test("nested paths stay within their root view and ad-hoc renderers cannot overwrite list preferences", () => {
     const renderer = {
