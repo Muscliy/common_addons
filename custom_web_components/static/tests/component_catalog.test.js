@@ -1,4 +1,4 @@
-import { describe, expect, test } from "@odoo/hoot";
+import { before, describe, expect, test } from "@odoo/hoot";
 import { animationFrame } from "@odoo/hoot-mock";
 import { contains, mockService, mountWithCleanup } from "@web/../tests/web_test_helpers";
 import {
@@ -8,6 +8,10 @@ import {
 } from "@custom_web_components/component_catalog/component_catalog";
 
 describe.current.tags("cwc");
+
+before(() => {
+    odoo.loader.modules.get("@mail/../tests/mail_test_helpers")?.defineMailModels();
+});
 
 function mockCatalogServices({ onDialog = () => {}, onNotification = () => {} } = {}) {
     mockService("dialog", { add: onDialog });

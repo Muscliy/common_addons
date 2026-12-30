@@ -1,4 +1,4 @@
-import { describe, expect, test } from "@odoo/hoot";
+import { before, describe, expect, test } from "@odoo/hoot";
 import { animationFrame } from "@odoo/hoot-mock";
 import {
     contains,
@@ -40,7 +40,16 @@ class Partner extends models.Model {
         { id: 2, name: "Customer B" },
     ];
 }
-defineModels([Order, Partner, webModels.ResUsers, webModels.ResPartner, webModels.ResCompany]);
+
+before(() => {
+    const mailTestHelpers = odoo.loader.modules.get("@mail/../tests/mail_test_helpers");
+    if (mailTestHelpers) {
+        mailTestHelpers.defineMailModels();
+    } else {
+        defineModels([webModels.ResUsers, webModels.ResPartner, webModels.ResCompany]);
+    }
+});
+defineModels([Order, Partner]);
 const arch = `<list editable="bottom" limit="2"><field name="name" width="160px"/>
     <field name="partner_id" width="220px"/><field name="state" width="120px"/>
     <field name="note" optional="show" width="300px"/></list>`;

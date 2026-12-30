@@ -1,10 +1,14 @@
-import { describe, expect, test } from "@odoo/hoot";
+import { before, describe, expect, test } from "@odoo/hoot";
 import { reactive } from "@odoo/owl";
 import { animationFrame } from "@odoo/hoot-mock";
 import { ControlPanel } from "@web/search/control_panel/control_panel";
 import { contains, defineModels, models, mountWithSearch } from "@web/../tests/web_test_helpers";
 
 describe.current.tags("cwc", "cwc_back");
+
+before(() => {
+    odoo.loader.modules.get("@mail/../tests/mail_test_helpers")?.defineMailModels();
+});
 
 class BackTarget extends models.Model {}
 defineModels([BackTarget]);
