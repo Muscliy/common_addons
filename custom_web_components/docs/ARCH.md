@@ -5,7 +5,7 @@
 
 - **Technical Name**: `custom_web_components`
 - **Core Purpose**: 长期维护的 Odoo Web/UI 公共组件；提供用户列表布局、可复用指标进度和本地 Playground。
-- **Dependencies**: `web`；`auto_install=True`，无循环依赖，无新增生产依赖。
+- **Dependencies**: `web`、`mail`；`auto_install=True`。
 - **Entry Points**: registry `list` / `custom_web_list`、service `component_preference`；开发工具 → 组件、开发工具 → Component Playground → List View、开发工具 → 主题。
 - **Boundary**: 通用能力在 models/static；开发模型/环境保护/菜单在 dev/playground。
 
@@ -46,7 +46,7 @@
 
 - 后台 Web 客户端为标准浮点、倍数浮点和金额字段默认隐藏小数尾零。表单和列表单元格沿用原生字段组件，看板和列表汇总等使用原生格式化注册表。字段视图可用 `hide_trailing_zeros` 显式控制，默认尊重格式化入口接收到的最少显示位数。配置只影响界面显示，存储、计算及舍入精度沿用原有规则。前台、PDF、导出和直接调用格式化函数的自定义看板沿用各自的格式化规则。
 
-1. 初始化仅安装 web 也自动安装模块；Docker scripts/deploy.sh init 列表显式包含模块。已有库需一次 -i。
+1. 安装 web 和 mail 后自动安装模块；Docker scripts/deploy.sh init 列表显式包含模块。已有库需一次 -i。
 2. 通过 Odoo patch 扩展原生 ListRenderer 及 extension 模式扩展 web.ListRenderer 模板，保留业务专用 Controller/Renderer/SearchModel 和标准 registry。Renderer 从 env.config.viewId/viewType 构造顶层 list 作用域；明细根据 nestedKeyOptionalFieldsData 和祖先 Renderer 的 componentListPath 构造 list_nested/model/父视图/x2many:字段路径，通过 useSubEnv 传递关系路径。原有 list/model/viewId/default 配置保持兼容。
 3. Renderer onWillStart 调用 preference service load；加载失败保持默认渲染并提示，禁用持久化入口，避免覆盖未知保存配置。
 4. getActiveColumns 先调用原生 optional/column_invisible/group 过滤，再应用普通字段的个人显隐，根据完整 allColumns 的 sequence 和 frozen 分区返回排序后的活动列；OWL 同步渲染表头/行/汇总，不移动 DOM 节点。
@@ -62,6 +62,8 @@
 14. 组件目录 client action 由静态元数据生成分类、搜索和代码片段，当前覆盖基础、布局、导航、数据录入、数据展示、反馈 6 类 40 种组件；示例复用已加载的 Odoo/Bootstrap 样式及 Dropdown、ConfirmationDialog、notification service，不加载外部资源，不读写业务数据。
 15. `IndicatorProgress` 是正式公共 Owl 组件，输入 actual、target、tone、ariaLabel 及可选 actualText/targetText；组件用 Odoo SCSS 主题变量生成胶囊形全圆角中性底轨和目标文本，实际填充继承底轨圆角，目标刻度采用 7×19px 的深色边框、浅色背景与双层阴影，以 actual/target 中较大值作为比例尺上限，因此实际值超过目标时填充越过目标线并延伸到轨道末端。tone 只接受 success、warning、danger 并通过系统语义色工具类着色；阈值判断和显示文本格式化由调用方负责。
 16. 公司切换补丁覆盖原生 `CompanySelector.switchCompany`：`loginto` 清空其他选择后只保留目标公司，`toggle` 仅增删目标公司本身，不再按 `child_ids` 联动。该行为与公司树数据解耦，父子公司仍保留展示层级；只有勾选多家并确认后，`allowed_company_ids` 才包含多家公司用于合并统计。
+
+后台 `mail.Chatter` 模板增加公共开关，由 `cwc_chatter` 服务按数据库、登录用户保存在浏览器；首次展开。标准表单侧栏收起为窄条，底部和内嵌 Chatter 保留横向标题。收起只隐藏原生内容，保留线程和编辑器实例。
 
 ## 4. Integration & External APIs
 

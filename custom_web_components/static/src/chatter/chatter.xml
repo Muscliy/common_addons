@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="mail.Chatter" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o-mail-Chatter')]" position="attributes">
+            <attribute name="t-att-id">cwcChatterId</attribute>
+            <attribute name="t-att-hidden">isCwcChatterCollapsed</attribute>
+            <attribute name="t-att-inert">isCwcChatterCollapsed</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('o-mail-Chatter')]" position="replace">
+            <div t-if="state.thread" class="cwc-chatter"
+                 t-att-class="{ 'is-collapsed': isCwcChatterCollapsed }"
+                 t-on-keydown="onCwcChatterKeydown">
+                <button t-if="props.threadId" type="button" t-ref="cwcChatterButton"
+                        class="cwc-chatter-toggle d-print-none"
+                        t-att-aria-label="cwcChatterTitle" t-att-aria-controls="cwcChatterId"
+                        t-att-aria-expanded="isCwcChatterCollapsed ? 'false' : 'true'"
+                        t-on-click="toggleCwcChatter">
+                    <i class="fa fa-comments-o cwc-chatter-icon" aria-hidden="true"/>
+                    <span class="cwc-chatter-title" aria-hidden="true">
+                        <span t-foreach="cwcChatterGlyphs" t-as="glyph" t-key="glyph_index"
+                              t-att-style="'--cwc-chatter-index:' + glyph_index" t-esc="glyph"/>
+                    </span>
+                    <i t-if="!isCwcChatterCollapsed" class="fa fa-times cwc-chatter-close"
+                       aria-hidden="true"/>
+                </button>
+                <t>$0</t>
+            </div>
+        </xpath>
+    </t>
+</templates>
